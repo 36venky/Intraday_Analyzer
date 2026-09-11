@@ -1,0 +1,5347 @@
+[
+  {
+    "symbol": "HCG.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "WAKEFIT.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "INOXGREEN.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "UTIAMC.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "TRIVENI.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "BAJAJHFL.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "TIMKEN.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "GUJTHEM.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "VIPIND.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "NUVAMA.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "THERMAX.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "APOLLOHOSP.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "ROUTE.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "DSSL.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "NEOGEN.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "ADANIPOWER.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "APOLLO.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "ASHOKLEY.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "BAJFINANCE.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "BANDHANBNK.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "BCG.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "BEL.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "BELRISE.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "BHARTIARTL.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "BHEL.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "BPCL.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "BSOFT.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "CANBK.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "CENTRALBK.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "DAVANGERE.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "DHARAN.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "EMMVEE.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "ETERNAL.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "EXCELSOFT.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "FEDERALBNK.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "FILATFASH.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "GAIL.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "GATECH.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "GMRAIRPORT.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "GROWW.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "GSPL.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "GTLINFRA.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "HFCL.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "HINDPETRO.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "IDBI.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "IDFCFIRSTB.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "IEX.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "INDUSTOWER.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "INFIBEAM.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "INFY.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "IOB.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "IOC.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "IREDA.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "ITC.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "JAMNAAUTO.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "JIOFIN.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "JMFINANCIL.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "MCLOUD.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "MMFL.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "MOTHERSON.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "NATCOPHARM.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "NATIONALUM.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "NBCC.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "NECLIFE.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "NHPC.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "NMDC.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "NTPC.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "NTPCGREEN.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "OLAELEC.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "ONGC.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "PAISALO.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "PATELENG.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "PCJEWELLER.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "PFOCUS.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "PNB.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "POWERGRID.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "PROSTARM.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "PWL.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "RECLTD.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "BRITANNIA.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "RELIANCE.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "RHETAN.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "RICOAUTO.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "RPOWER.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "RTNPOWER.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "SAGILITY.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "SAIL.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "SALASAR.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "SAMMAANCAP.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "SBC.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "SBIN.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "SCI.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "SEPC.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "SHRIRAMFIN.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "SIGACHI.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "SINDHUTRAD.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "SPARC.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "SUZLON.NS",
+    "batch": 1,
+    "active": true
+  },
+  {
+    "symbol": "SWIGGY.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "TATASTEEL.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "TATSILV.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "TFCILTD.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "TMCV.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "TMPV.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "UJJIVANSFB.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "UTKARSHBNK.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "VCL.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "VEDL.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "VIKRAN.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "VINCOFE.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "VMM.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "WEBELSOLAR.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "WIPRO.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "WOCKPHARMA.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "ZEEL.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "3IINFOLTD.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "A2ZINFRA.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "ABINFRA.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "ABSLPSE.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "AFIL.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "AKSHOPTFBR.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "ALLCARGO.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "ALMONDZ.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "ALOKINDS.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "AONETOTAL.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "ASMS.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "ATL-RE.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "AVONMORE.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "AXITA.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "BAGFILMS.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "BLBLIMITED.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "BTML.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "CAPTRUST.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "CCCL.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "CELEBRITY.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "CREATIVEYE.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "GLOBALE.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "GREENPOWER.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "GROWWNET.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "GROWWPOWER.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "GROWWSC250.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "GTL.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "HARDWYN.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "HATHWAY.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "HCL-INSYS.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "HEALTHY.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "HLVLTD.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "INDOWIND.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "IVC.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "JYOTISTRUC.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "KAMOPAINTS.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "KELLTONTEC.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "KESORAMIND.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "LPDC.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "METAL.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "MGEL.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "MKPL.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "MOKSH.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "MOSMALL250.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "MOTISONS.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "NILAINFRA.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "NILASPACES.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "ORIENTALTL.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "OSIAHYPER.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "PARSVNATH.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "PILITA.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "PRAXIS.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "PRITIKAUTO.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "RAMASTEEL.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "RANASUG.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "RUCHINFRA.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "SADBHAV.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "SADHNANIQ.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "SHYAMCENT.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "SIKKO.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "SPCENET.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "STEELXIND.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "SUBEXLTD.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "SYNCOMF.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "TREEHOUSE.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "UNITECH.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "URJA.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "VAISHALI.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "VAKRANGEE.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "VARDMNPOLY.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "VIPULLTD.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "VISHWARAJ.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "ZEELEARN.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "ZEEMEDIA.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "ATALREAL.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "ATL.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "BAJAJHIND.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "BALAJEE.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "BASML.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "BCLIND.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "BFSI.NS",
+    "batch": 2,
+    "active": true
+  },
+  {
+    "symbol": "BLKASHYAP.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "BRNL.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "CELLECOR.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "CENTRUM.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "CHEMICAL.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "CIFL.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "COFFEEDAY.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "CONFIPET.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "CORALFINAC.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "DEN.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "DEVX.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "DGCONTENT.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "DIGISPICE.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "DWARKESH.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "ESAFSFB.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "EVINDIA.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "FCL.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "FISCHER.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "GENCON.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "GICL.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "GINNIFILA.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "GROWWEV.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "GROWWRAIL.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "HDFCMID150.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "HMAAGRO.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "HPAL.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "HTMEDIA.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "IMAGICAA.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "IRB.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "IRISDOREME.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "IT.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "JINDWORLD.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "JISLJALEQS.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "KAMDHENU.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "KCK.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "LATTEYS.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "LLOYDPP.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "MAHKTECH.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "MANGALAM.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "MICEL.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "MIDSMALL.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "MIRCELECTR.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "MIRZAINT.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "MNC.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "MOCAPITAL.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "MOREPENLAB.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "MOS.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "MOTOGENFIN.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "MSPL.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "MSUMI.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "MTNL.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "MUKKA.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "NETWORK18.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "NSLNISP.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "ORIENTCER.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "ORIENTPPR.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "OSWALGREEN.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "PARACABLES.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "PENINLAND.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "PFS.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "PSB.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "PVP.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "RENUKA.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "RETAIL.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "RTNINDIA.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "RUSHIL.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "SALSTEEL.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "SCILAL.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "SHEKHAWATI.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "SHIVAMAUTO.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "SHRADHA.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "SNOWMAN.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "SPENCERS.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "STLNETWORK.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "TAKE.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "TECH.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "TIRUPATIFL.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "TRACXN.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "TRIDENT.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "TUNWAL.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "VIPCLOTHNG.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "VIRINCHI.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "VLEGOV.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "709GS2074.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "ABFRL.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "AEROENTER.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "ALPA.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "ANIKINDS.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "ARFIN.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "ARIHANTCAP.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "ASIANTILES.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "AUTOIND.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "BEPL.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "BIGBLOC.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "BLUSPRING.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "BMWVENTLTD.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "BODALCHEM.NS",
+    "batch": 3,
+    "active": true
+  },
+  {
+    "symbol": "BRIGHOTEL.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "BYKE.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "CAPINVIT.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "DBOL.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "DCW.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "DELTACORP.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "DJML.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "DOLATALGO.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "ELECTCAST.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "EMBDL.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "EQUITASBNK.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "FILATEX.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "FOODSIN.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "GATEWAY.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "GEOJITFSL.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "GLOBAL.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "GLOTTIS.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "GROWWDEFNC.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "HILINFRA.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "HITECH.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "IEML.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "IFCI.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "IGCL.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "INDORAMA.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "IOLCP.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "IRBINVIT.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "JAIBALAJI.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "JAYNECOIND.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "JEYYAM.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "JTLIND.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "LLOYDSENGG.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "LLOYDSENT.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "MANALIPETC.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "MASPTOP50.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "MAYASHEEL.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "MCLEODRUSS.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "MEDICO.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "MMTC.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "MODEFENCE.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "MOL.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "MOREALTY.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "NAVKARCORP.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "NFL.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "NIITLTD.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "NITCO.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "NIVABUPA.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "OILCOUNTUB.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "OMAXAUTO.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "OMAXE.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "ONEPOINT.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "ONMOBILE.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "ORICONENT.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "PASUPTAC.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "PGINVIT.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "PRITI.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "PROZONER.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "RAJOOENG.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "RBA.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "REGAAL.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "RMDRIP.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "ROTO.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "RSSOFTWARE.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "SANGHIIND.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "SANSTAR.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "SERVOTECH.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "SHREDIGCEM.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "SHRIRAMPPS.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "SILGO.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "SJVN.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "SMCGLOBAL.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "SPIC.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "SPORTKING.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "TTML.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "VASCONEQ.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "VERTOZ.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "VMSTMT.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "VPRPL.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "KSCL.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "734GS2064.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "ZYDUSWELL.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "KAYNES.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "AJANTPHARM.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "ABLBL.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "ADVANCE.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "ALEMBICLTD.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "AMANTA.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "ARISINFRA.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "BALAJITELE.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "BOMDYEING.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "CANHLIFE.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "CONS.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "DBREALTY.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "DEVYANI.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "DIACABS.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "DIGITIDE.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "DREAMFOLKS.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "EDELWEISS.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "EKC.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "ELGNZ.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "EMIL.NS",
+    "batch": 4,
+    "active": true
+  },
+  {
+    "symbol": "EXICOM.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "FEDFINA.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "FINBUD.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "GAEL.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "GANDHAR.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "GMRP&UI.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "GPTINFRA.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "GROWWLIQID.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "GSLSU.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "GULPOLY.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "HEMIPROP.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "HIMATSEIDE.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "ICICIB22.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "INDOUS.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "INDUSINVIT.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "INOXWIND.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "IRFC.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "JAICORPLTD.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "JSWCEMENT.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "KECL.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "KOPRAN.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "KRT.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "LAXMIINDIA.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "LOKESHMACH.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "MAGSON.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "MANINFRA.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "MASTERTR.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "MPEL.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "MUFIN.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "NHIT.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "OCCLLTD.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "ORIENTHOT.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "PARKHOTELS.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "PRAKASH.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "PRIMECAB.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "PUSHPA.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "RAIN.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "RCF.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "REDTAPE.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "REMSONSIND.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "RGL.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "ROLEXRINGS.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "SAMBHV.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "SBFC.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "SDBL.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "STLTECH.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "TEXINFRA.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "TEXRAIL.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "THOMASCOOK.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "TOLINS.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "TRANSTEEL.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "TVSSCS.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "TVTODAY.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "UNIECOM.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "URBANCO.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "VERTIS.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "WCIL.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "WELSPUNLIV.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "ADSL.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "AEROFLEX.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "AHCL.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "ARKADE.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "ASHOKA.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "AVANTEL.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "BAJEL.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "BHAGERIA.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "BLISSGVS.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "CAMLINFINE.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "CASTROLIND.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "CESC.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "CGCL.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "DCXINDIA.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "ENGINERSIN.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "FINPIPE.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "FRESHARA.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "FUSION.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "GEMAROMA.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "GIPCL.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "GKENERGY.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "GPPL.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "GREAVESCOT.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "GROWWSLVR.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "GSFC.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "HDFCSML250.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "HINDOILEXP.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "IGL.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "INDIGRID.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "IPL.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "IRCON.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "JINDALSAW.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "KALAMANDIR.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "KCP.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "KNRCON.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "KROSS.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "LEMONTREE.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "LOTUSDEV.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "LXCHEM.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "MAANALU.NS",
+    "batch": 5,
+    "active": true
+  },
+  {
+    "symbol": "MAFANG.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "MARKSANS.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "MEGASOFT.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "MRPL.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "MUTHOOTMF.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "NACLIND.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "NCC.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "NIACL.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "NOCIL.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "NXST.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "ORIENTCEM.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "ORIENTELEC.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "PARADEEP.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "PPLPHARMA.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "PTC.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "RAJESHEXPO.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "RATNAVEER.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "RELINFRA.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "RELTD.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "SAKSOFT.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "SAMHI.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "SCODATUBES.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "SGLTL.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "SHAREINDIA.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "SHK.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "SPMLINFRA.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "SSWL.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "STALLION.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "SUVEN.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "TARC.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "TIMETECHNO.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "UDS.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "UGROCAP.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "VGL.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "WALCHANNAG.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "WEL.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "YATRA.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "ACMESOLAR.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "ADVENTHTL.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "AEGISVOPAK.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "ANNAPURNA.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "APEX.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "APTUS.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "ARTEMISMED.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "AWL.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "BAJAJCON.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "BLSE.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "CAMPUS.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "CAPACITE.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "CRIZAC.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "CROMPTON.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "CUB.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "DAMCAPITAL.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "DCAL.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "DEEDEV.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "DELPHIFX.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "DIFFNKG.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "EEPL.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "EFCIL.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "EIEL.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "EPACK.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "EPL.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "ESFL.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "FABTECH.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "FIRSTCRY.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "FLAIR.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "GARUDA.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "GOKULAGRO.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "GPIL.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "HIKAL.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "HONASA.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "HUDCO.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "HUHTAMAKI.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "INDOSTAR.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "IRMENERGY.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "ITCHOTELS.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "IVALUE.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "IXIGO.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "JSWINFRA.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "JUNIPER.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "JWL.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "JYOTHYLAB.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "KANSAINER.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "KARURVYSYA.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "KITEX.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "LAXMIDENTL.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "LGHL.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "MANAPPURAM.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "MARINE.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "MOBIKWIK.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "MON100.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "MOSCHIP.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "NAZARA.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "NLCINDIA.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "NORTHARC.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "NYKAA.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "PACEDIGITK.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "PATELRMART.NS",
+    "batch": 6,
+    "active": true
+  },
+  {
+    "symbol": "PENIND.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "PETRONET.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "PINELABS.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "PLATIND.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "PNCINFRA.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "PRECWIRE.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "QUADFUTURE.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "QUESS.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "RALLIS.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "REDINGTON.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "RELIGARE.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "RESPONIND.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "RITCO.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "RITES.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "SANDUMA.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "SAPPHIRE.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "SARTELE.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "SAWALIYA.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "SEQUENT.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "SHALBY.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "SHRINGARMS.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "SIGNPOST.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "SIMPLEXINF.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "SOUTHWEST.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "SPANDANA.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "STANLEY.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "STARCEMENT.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "SULA.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "SURAJEST.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "SURYAROSNI.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "SWARAJ.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "SWSOLAR.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "TARIL.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "TARSONS.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "UTLSOLAR.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "VAIBHAVGBL.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "VERANDA.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "VIKRAMSOLR.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "VRLLOG.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "VSTIND.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "5PAISA.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "AADHARHFC.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "AARTIDRUGS.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "AARTIIND.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "ABCAPITAL.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "ADANI-RE.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "AFCONS.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "AKUMS.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "ARVIND.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "ARVINDFASN.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "ASKAUTOLTD.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "BALRAMCHIN.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "BESTAGRO.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "BIOCON.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "BIRET.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "BLS.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "CHAMBLFERT.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "CHANDAN.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "CIEINDIA.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "CMSINFO.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "COALINDIA.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "CRAMC.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "CUPID.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "DBL.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "DEEPINDS.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "DELHIVERY.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "DYCL.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "EBGNG.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "ELECON.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "EMBASSY.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "EMSLIMITED.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "EPACKPEB.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "EUROPRATIK.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "EXIDEIND.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "FDC.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "FINOPB.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "FSL.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "GENESYS.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "GENUSPOWER.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "GICRE.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "GODIGIT.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "GRMOVER.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "GUJGASLTD.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "GVPIL.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "HAPPSTMNDS.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "HARIOMPIPE.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "HERITGFOOD.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "HINDCOPPER.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "HINDZINC.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "HPL.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "HSCL.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "HUBTOWN.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "ICIL.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "IGARASHI.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "IGIL.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "IIFLCAPS.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "INDIACEM.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "INDOTHAI.NS",
+    "batch": 7,
+    "active": true
+  },
+  {
+    "symbol": "INDRAMEDCO.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "IONEXCHANG.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "ITI.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "JAINREC.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "JKTYRE.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "JSFB.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "JSWENERGY.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "KIOCL.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "KPEL.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "KPIGREEN.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "KRBL.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "LATENTVIEW.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "LENSKART.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "LTF.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "LTFOODS.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "M&MFIN.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "MAHLIFE.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "MANINDS.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "MASFIN.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "MAXESTATES.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "MBEL.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "MEDIASSIST.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "MEIL.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "MIDHANI.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "MINDSPACE.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "MOIL.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "NRBBEARING.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "NUVOCO.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "OIL.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "ORIENTTECH.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "PARAGMILK.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "PCBL.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "PFC.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "POONAWALLA.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "PRAJIND.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "PRAMARA.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "RAILTEL.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "RAYMOND.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "REFEX.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "RVNL.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "SAATVIKGL.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "SANGHVIMOV.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "SARDAEN.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "SAREGAMA.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "SENCO.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "SGFIN.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "SGMART.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "SHILPAMED.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "SHREEJISPG.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "SMARTWORKS.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "SMSPHARMA.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "SONATSOFTW.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "STARHEALTH.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "STYL.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "SUMICHEM.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "SUPRAJIT.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "SWANCORP.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "TAJGVK.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "TATACAP.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "TATAPOWER.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "TENNIND.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "THELEELA.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "THYROCARE.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "TI.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "TRUALT.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "USHAMART.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "VBL.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "VGUARD.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "VINSYS.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "VLSFINANCE.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "ZAGGLE.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "AARTIPHARM.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "ABDL.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "ABSLAMC.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "AEGISLOG.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "AGARWALEYE.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "AMBUJACEM.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "ANANTRAJ.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "ANTHEM.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "APOLLOTYRE.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "ARSSBL.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "ASHAPURMIN.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "ASTEC.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "ASTERDM.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "ATGL.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "ATHERENERG.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "AVL.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "BALUFORGE.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "BANCOINDIA.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "BBOX.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "BERGEPAINT.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "BIKAJI.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "BLACKBUCK.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "BLUEJET.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "BLUESTONE.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "BORORENEW.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "CAPILLARY.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "CELLO.NS",
+    "batch": 8,
+    "active": true
+  },
+  {
+    "symbol": "CGPOWER.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "CHOICEIN.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "COHANCE.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "CONCOR.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "DABUR.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "DLF.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "ELGIEQUIP.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "EMAMILTD.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "EUREKAFORB.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "FINCABLES.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "FIVESTAR.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "GALLANTT.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "GHCL.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "GMDCLTD.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "GODREJAGRO.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "GRANULES.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "GRAPHITE.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "HDBFS.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "HDFCLIFE.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "HEG.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "HEXT.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "ICICIPRULI.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "IIFL.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "INDGN.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "INDHOTEL.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "IRCTC.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "JBMA.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "JKIL.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "JKLAKSHMI.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "JSL.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "JSLL.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "JUBLFOOD.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "JUBLINGREA.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "KALYANKJIL.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "KEC.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "KIMS.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "KIRIINDUS.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "LANDMARK.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "LICHSGFIN.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "MAHSEAMLES.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "MANYAVAR.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "MARATHON.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "MARICO.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "MINDACORP.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "NAVA.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "ORKLAINDIA.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "OSWALPUMPS.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "PARAS.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "PATANJALI.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "PGEL.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "PICCADIL.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "PNGJL.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "PREMEXPLN.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "PRICOLLTD.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "PROTEAN.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "QPOWER.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "RATEGAIN.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "RAYMONDREL.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "RKFORGE.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "ROSSTECH.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "RUBICON.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "SALZERELEC.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "SANDHAR.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "SCHNEIDER.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "SENORES.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "SHAKTIPUMP.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "SIRCA.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "SONACOMS.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "STUDDS.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "SUDEEPPHRM.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "SUNTV.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "SYNGENE.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "SYRMA.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "TANLA.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "TATACHEM.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "TATAINVEST.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "TATATECH.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "TDPOWERSYS.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "TEJASNET.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "TIPSMUSIC.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "TMB.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "TRANSRAILL.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "TRITURBINE.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "UPL.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "VARROC.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "VENUSREM.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "WELENT.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "WEWORK.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "YATHARTH.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "ZENSARTECH.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "360ONE.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "63MOONS.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "ADANIENSOL.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "ADANIGREEN.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "AETHER.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "ANURAS.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "ARE&M.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "ASAHIINDIA.NS",
+    "batch": 9,
+    "active": true
+  },
+  {
+    "symbol": "ASTRAL.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "ASTRAMICRO.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "ATLANTAELE.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "AUROPHARMA.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "AVALON.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "AVANTIFEED.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "BATAINDIA.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "BHARATFORG.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "BRIGADE.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "CANFINHOME.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "CARBORUNIV.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "CCL.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "CEMPRO.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "CHALET.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "CHENNPETRO.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "CLEAN.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "CREDITACC.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "CYIENT.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "DEEPAKFERT.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "DREDGECORP.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "DRREDDY.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "EIDPARRY.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "EMCURE.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "FORTIS.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "GABRIEL.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "GESHIP.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "GMBREW.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "GODREJCP.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "GOKEX.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "HAVELLS.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "HBLENGINE.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "HINDALCO.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "HOMEFIRST.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "IMFA.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "INDIAGLYCO.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "INDIANB.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "INDUSINDBK.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "INOXINDIA.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "INTELLECT.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "IPCALAB.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "JINDALSTEL.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "JSWSTEEL.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "JYOTICNC.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "KAJARIACER.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "KERNEX.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "KFINTECH.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "KPITTECH.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "KPRMILL.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "LAURUSLABS.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "LICI.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "LLOYDSME.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "LODHA.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "MAXHEALTH.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "MEDANTA.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "MGL.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "MIDWESTLTD.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "MOTILALOFS.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "NAM-INDIA.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "NAUKRI.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "NESTLEIND.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "NEWGEN.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "OLECTRA.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "PAYTM.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "PIDILITIND.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "PNBHOUSING.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "POCL.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "PREMIERENE.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "PVRINOX.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "RPEL.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "SBICARD.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "SHARDACROP.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "SIGNATURE.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "STAR.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "SUBROS.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "TATACONSUM.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "TECHNOE.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "TITAGARH.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "TORNTPOWER.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "UNITDSPR.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "UNIVCABLES.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "UNOMINDA.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "VOLTAS.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "WAAREERTL.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "WABAG.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "WELCORP.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "WHIRLPOOL.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "ZENTEC.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "ZYDUSLIFE.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "AAVAS.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "ACUTAAS.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "ADANIENT.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "ADANIPORTS.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "AFFLE.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "AIIL.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "AIRTELPP.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "AKZOINDIA.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "ANGELONE.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "APLAPOLLO.NS",
+    "batch": 10,
+    "active": true
+  },
+  {
+    "symbol": "ASIANPAINT.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "BAJAJFINSV.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "BALKRISIND.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "BDL.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "BEML.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "BHARTIHEXA.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "BLUESTARCO.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "BSE.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "CAMS.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "CARTRADE.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "CDSL.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "CHOLAFIN.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "CHOLAHLDNG.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "CIPLA.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "COCHINSHIP.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "COFORGE.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "COLPAL.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "COROMANDEL.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "CPPLUS.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "CRISIL.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "CUMMINSIND.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "DALBHARAT.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "DATAPATTNS.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "DEEPAKNTR.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "DMART.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "ECLERX.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "ENRIN.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "GLAND.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "GLENMARK.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "GODFRYPHLP.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "GODREJPROP.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "GRASIM.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "GRAVITA.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "GRSE.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "GVT&D.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "HAL.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "HCLTECH.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "HDFCAMC.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "HINDUNILVR.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "HYUNDAI.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "ICICIGI.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "IKS.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "INDIAMART.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "KEI.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "LALPATHLAB.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "LGEINDIA.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "LT.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "LTTS.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "LUMAXTECH.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "LUPIN.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "M&M.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "MANKIND.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "MAPMYINDIA.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "MASTEK.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "MAZDOCK.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "MFSL.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "MPHASIS.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "MTARTECH.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "MUTHOOTFIN.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "NETWEB.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "NH.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "OBEROIRLTY.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "ONESOURCE.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "ORIANA.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "PHOENIXLTD.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "PIIND.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "PIRAMALFIN.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "POLICYBZR.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "POLYMED.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "PRESTIGE.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "RADICO.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "SBILIFE.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "SHAILY.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "SIEMENS.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "SRF.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "SUNPHARMA.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "SUPREMEIND.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "TATACOMM.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "TCS.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "TEAMLEASE.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "TECHM.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "TIINDIA.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "TITAN.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "TORNTPHARM.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "TRENT.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "TVSMOTOR.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "V2RETAIL.NS",
+    "batch": 11,
+    "active": true
+  },
+  {
+    "symbol": "WAAREEENER.NS",
+    "batch": 11,
+    "active": true
+  }
+]
