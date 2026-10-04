@@ -19,9 +19,12 @@ curl_cffi==0.13.0
 cycler==0.12.1
 dill==0.4.1
 dnspython==2.8.0
-dotenv==0.9.9
+# dotenv is a stub — the real package is python-dotenv (already listed below)
 dtaidistance==2.3.13
 et_xmlfile==2.0.0
+# Optional — required only for StrategyEngine LLM fallback (Tier 2 parser)
+# Get a free API key at https://aistudio.google.com/
+google-generativeai==0.8.3
 Flask==3.1.3
 fonttools==4.61.0
 frozendict==2.4.7

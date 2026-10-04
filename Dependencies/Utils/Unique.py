@@ -1,43 +1,14 @@
-import os
-import logging
-from datetime import datetime, time as dtime
+"""
+Utils/Unique.py
+===============
+FIX #8 — SignalState was defined identically in both Unique.py and
+Initializer.py, giving each process two diverging singleton instances.
 
-from Data_Manager import *
+The canonical implementation now lives in Dependencies.Features.Initializer.
+This module re-exports `state` from there so all existing imports
+``from Dependencies.Utils.Unique import state`` continue to work without
+any call-site changes.
+"""
 
-# =========================================================
-# SIGNAL STATE
-# =========================================================
-
-class SignalState:
-    """
-    Tracks last-fired signal per ticker per strategy.
-    Prevents duplicate signals from firing on consecutive candles.
-    """
-
-    def __init__(self):
-        # { strategy_name: { ticker: last_signal } }
-        self._state = {}
-
-    def has_fired(self, strategy: str, ticker: str, signal: str) -> bool:
-        """Returns True if this exact signal already fired for this ticker."""
-        return self._state.get(strategy, {}).get(ticker) == signal
-
-    def record(self, strategy: str, ticker: str, signal: str):
-        """Record that a signal fired."""
-        if strategy not in self._state:
-            self._state[strategy] = {}
-        self._state[strategy][ticker] = signal
-
-    def reset(self, strategy: str, ticker: str):
-        """Clear signal state for a ticker (e.g. on new candle or exit)."""
-        if strategy in self._state:
-            self._state[strategy].pop(ticker, None)
-
-    def reset_all(self):
-        """Clear everything — called at market open."""
-        self._state.clear()
-        logging.info("SignalState reset.")
-
-
-# Single global instance shared across all strategies
-state = SignalState()
+# Re-export the single canonical state instance
+from Dependencies.Features.Initializer import state  # noqa: F401

@@ -704,12 +704,12 @@ def plot_swing_zones(
 if __name__ == "__main__":
     from Data_Manager import Download
 
-    tickers = ["POLYMED.NS"]
-    Download(tickers, "60d")
+    tickers = ["USHAMART.NS"]
+    Download(tickers, "6d")
     download_daily_all(tickers)
 
     for ticker in tickers:
-        df = get_data(ticker, "4h")
+        df = get_data(ticker, "15m")
         if df is None or df.empty:
             print(f"{ticker} — no data.")
             continue

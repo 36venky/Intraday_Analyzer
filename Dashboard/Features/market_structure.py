@@ -3,9 +3,6 @@ import sys
 import numpy as np
 from sklearn.linear_model import LinearRegression
 
-# Ensure the project root is on sys.path so Dictionary (and all other
-# project packages) can be resolved regardless of where Streamlit is
-# launched from (e.g. Dashboard/ or project root).
 _PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 if _PROJECT_ROOT not in sys.path:
     sys.path.insert(0, _PROJECT_ROOT)
@@ -14,26 +11,18 @@ from Dictionary.Structure.Highs_Lows import (
     get_confirmed_swings,
     build_swing_zones,
     previous_day_levels,
+    swing_points as _hl_swing_points,
 )
 
 
 # =========================================================
-# SWING POINTS
+# SWING POINTS  — thin wrapper around Highs_Lows vectorised version
+# FIX #18: dashboard was using its own O(n²) loop; now delegates
+#           to the authoritative implementation in one place.
 # =========================================================
 def swing_points(highs, lows, window=3):
-
-    swing_highs = []
-    swing_lows = []
-
-    for i in range(window, len(highs) - window):
-
-        if highs[i] == max(highs[i-window:i+window+1]):
-            swing_highs.append(i)
-
-        if lows[i] == min(lows[i-window:i+window+1]):
-            swing_lows.append(i)
-
-    return swing_lows, swing_highs
+    """Delegate to the vectorised Highs_Lows implementation."""
+    return _hl_swing_points(highs, lows, window)
 
 
 # =========================================================
@@ -192,7 +181,7 @@ def build_trendlines(indices,
 
 
 # =========================================================
-# MAIN EXTRACTION METHOD
+# MAIN EXTRACTION METHOD  (FIX #18 continued)
 # =========================================================
 def extract_market_structure(
         df,
@@ -200,30 +189,24 @@ def extract_market_structure(
         min_move=0.005,
         buffer_pct=0.001,
         min_touches=2):
-
+    """
+    Delegates swing detection to Highs_Lows.get_confirmed_swings()
+    so both the dashboard and the analyzer always use the same algorithm.
+    Supports / resistances and trendlines use the local helpers.
+    """
     highs = df['High'].to_numpy()
-    lows = df['Low'].to_numpy()
+    lows  = df['Low'].to_numpy()
 
-    # =====================================================
-    # SWINGS
-    # =====================================================
-    swing_lows, swing_highs = swing_points(
-        highs,
-        lows,
-        window
-    )
+    # Use the authoritative confirmed swings
+    confirmed = get_confirmed_swings(df, window=window,
+                                     significance=min_move, confirm_pct=0.01)
 
-    swing_lows = filter_swings(
-        swing_lows,
-        lows,
-        min_move
-    )
+    sw_high_idx = [s["index"] for s in confirmed if s["type"] == "high"]
+    sw_low_idx  = [s["index"] for s in confirmed if s["type"] == "low"]
 
-    swing_highs = filter_swings(
-        swing_highs,
-        highs,
-        min_move
-    )
+    # Filter using local significance helper (already baked into confirmed swings)
+    swing_lows  = sw_low_idx
+    swing_highs = sw_high_idx
 
     # =====================================================
     # SUPPORTS

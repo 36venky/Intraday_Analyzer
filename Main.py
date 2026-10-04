@@ -1,6 +1,7 @@
 '''
-    Executions starts form here,
-    This script will run all the analyzer scripts concurrently, allowing them to operate simultaneously without blocking each other.
+    Execution starts here.
+    Auto-discovers all active batch numbers from tickers.json and spawns
+    one worker subprocess per batch — no more manual mod_*.py files needed.
 '''
 
 # Must be first — configures the root logger (file-only, no console output)
@@ -8,35 +9,38 @@
 import Dependencies.Utils.Loggings  # noqa: F401
 
 import subprocess
-import glob
-import os, time, sys
+import os
+import sys
 
 from Analyzer import *
 from Data_Manager import *
+from Data_Manager.tickers import _load as _load_tickers
 from Dependencies.Utils import *
 from Dependencies.Features import *
+
+
+def _active_batches() -> list[int]:
+    """Return sorted list of unique batch numbers that have at least one active ticker."""
+    data = _load_tickers()
+    batches = sorted({r["batch"] for r in data if r.get("active", True)})
+    return batches
+
 
 def run_all_analyzers():
 
     # ── One-time market open init (runs in master process only) ──
     reset_session()
 
-    # Project root — one level up from this file
     project_root = os.path.dirname(os.path.abspath(__file__))
+    mod_folder   = os.path.join(project_root, "Dependencies", "Modules")
+    worker       = os.path.join(mod_folder, "worker.py")
 
-    # Modules now live inside Dependencies/
-    mod_folder = os.path.join(project_root, "Dependencies", "Modules")
-
-    # Find all scripts inside the mod folder that start with 'mod_'
-    scripts = glob.glob(os.path.join(mod_folder, "mod_*.py"))
-
-    if not scripts:
-        print("⚠️ No mod_*.py files found inside 'Dependencies/Modules'!")
+    batches = _active_batches()
+    if not batches:
+        print("No active batches found in tickers.json.")
         return
 
-    # Propagate PYTHONPATH so every subprocess can resolve project-root imports
-    # when running WITHOUT `pip install -e .` (e.g. bare clone, CI without install step).
-    # When the package IS installed this is a no-op — installed packages take precedence.
+    # Propagate PYTHONPATH so every subprocess resolves project-root imports
     env = os.environ.copy()
     existing_pp = env.get("PYTHONPATH", "")
     env["PYTHONPATH"] = (
@@ -46,20 +50,19 @@ def run_all_analyzers():
     )
 
     processes = []
-    for script in scripts:
-        #print(f"🚀 Starting {os.path.basename(script)} ...")
+    for batch_num in batches:
         p = subprocess.Popen(
-            [sys.executable, script],
+            [sys.executable, worker, str(batch_num)],
             cwd=mod_folder,
             env=env,
         )
         processes.append(p)
 
-    print("✅ All analyzer scripts are now running concurrently!\n")
+    print(f"Running {len(processes)} batch workers (batches: {batches})\n")
 
-    # Keep the master script alive until all analyzers finish
     for p in processes:
         p.wait()
+
 
 if __name__ == "__main__":
     run_all_analyzers()

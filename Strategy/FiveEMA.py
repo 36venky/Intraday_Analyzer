@@ -48,11 +48,26 @@ def FiveEMA(ticker: str) -> None:
     Detects a 5EMA bearish confluence pattern on 15-minute candles.
     Writes a signal to Signals/5EMA.txt when all five conditions are met.
     Skips if the same signal already fired this session.
+
+    Live behaviour  — get_data() returns only closed candles up to now,
+    so the scan grows one candle per 15m cycle.  The state guard makes
+    sure a signal that already fired is never re-written.
+
+    Trail-run behaviour — get_data() returns the full day after market
+    close, so the scan finds the first historically-triggered candle in
+    one pass, identical to what the live run would have produced when
+    that candle closed.
     """
 
     # ── Data guard ────────────────────────────────────────
     df = get_data(ticker, "15m")
-    if df is None or df.empty or len(df) < 4:
+    if df is None or df.empty:
+        return
+
+    # ── Restrict to today's candles only (mirrors Breakout._scan_all_15m) ──
+    today    = df.index.date[-1]
+    df_today = df[df.index.date == today]
+    if df_today.empty or len(df_today) < 3:
         return
 
     # ── Indicator guards ──────────────────────────────────
@@ -68,18 +83,18 @@ def FiveEMA(ticker: str) -> None:
     if state.has_fired("5ema", ticker, "BEAR"):
         return
 
-    # ── Scan every candle (index >= 2) to find the first
-    #    one where all five conditions are true ────────────
+    # ── Scan every candle in today's session (index >= 2) to find the
+    #    first one where all five conditions are true ───────────────────
     trigger_idx    = None
     trigger_candle = None
     trigger_ema5   = None
     trigger_vwap   = None
 
-    for i in range(2, len(df)):
-        candle  = df.iloc[i]
+    for i in range(2, len(df_today)):
+        candle  = df_today.iloc[i]
         idx     = candle.name
-        prev1   = df.iloc[i - 1]
-        prev2   = df.iloc[i - 2]
+        prev1   = df_today.iloc[i - 1]
+        prev2   = df_today.iloc[i - 2]
 
         try:
             ema5_val = ema5[idx]
@@ -109,8 +124,8 @@ def FiveEMA(ticker: str) -> None:
             break   # first match wins
 
     if trigger_candle is None:
-        # Log the latest candle as invalid for diagnostics
-        last        = df.iloc[-1]
+        # Log the latest today-candle as invalid for diagnostics
+        last        = df_today.iloc[-1]
         last_idx    = last.name
         try:
             e = ema5[last_idx]

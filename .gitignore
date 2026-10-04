@@ -41,8 +41,11 @@ Signals/
 *.swp
 
 # ─── Trail / Debug Folders ─────────────────────────────────────────────────────
+StrategyEngine/
+tests/
 Trail/
 Clean_Up.py
+pytest.ini
 
 # ─── Data Files (if sensitive or large) ────────────────────────────────────────
 *.csv

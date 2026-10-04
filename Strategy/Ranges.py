@@ -46,17 +46,27 @@ def _get_4h_levels(ticker: str) -> dict[str, list[float]]:
 
 def _find_trigger_candle(ticker: str, level: float):
     """
-    Scans the 15m dataframe from the oldest bar forward and returns
-    (price, candle_time, vol_ratio) of the FIRST candle whose close
-    satisfies the proximity condition against `level`.
+    Scans today's 15m (or 1m) candles from the oldest bar forward and
+    returns (price, candle_time, vol_ratio) of the FIRST candle whose
+    close satisfies the proximity condition against `level`.
+
+    Only today's candles are considered — same date-slice logic as
+    Breakout._scan_all_15m — so the live run and the trail run both
+    see identical data for the current session.
 
     vol_ratio = that candle's volume / 20-bar rolling average at that point.
     Falls back to 1m if 15m is unavailable.
     Returns (None, None, None) if no such candle exists.
     """
     for interval in ("15m", "1m"):
-        df = MARKET_DATA.get(ticker, {}).get(interval)
-        if df is None or df.empty:
+        df_full = MARKET_DATA.get(ticker, {}).get(interval)
+        if df_full is None or df_full.empty:
+            continue
+
+        # ── Restrict to today's session (mirrors Breakout._scan_all_15m) ──
+        today = df_full.index.date[-1]
+        df    = df_full[df_full.index.date == today]
+        if df.empty:
             continue
 
         closes  = df["Close"].to_numpy()

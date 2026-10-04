@@ -55,23 +55,26 @@ def smooth(ticker: str):
 
     for key, norm_pat in _NORM_PATTERNS.items():
 
-        # Use last n points of the pattern if pattern is longer
-        # Skip if pattern is shorter than live data
-        if len(norm_pat) < n:
-            continue
+        pat_len  = len(norm_pat)
+        live_len = len(live)
 
-        pat_slice = norm_pat[:n]
-        distance  = round(dtw.distance(live, pat_slice), 4)
+        # FIX #15 — previously skipped patterns shorter than live data,
+        # meaning B2 (90 bars) was silently ignored after ~90 min of session.
+        # Now we match using the shorter of the two lengths so all patterns
+        # are always evaluated.
+        compare_len = min(pat_len, live_len)
+        if compare_len < 10:
+            continue   # too few points for a meaningful comparison
+
+        pat_slice  = norm_pat[:compare_len]
+        live_slice = live[:compare_len]
+        distance   = round(dtw.distance(live_slice, pat_slice), 4)
         distances.append(distance)
 
         ts = dt.datetime.now().strftime('%H:%M:%S')
 
         if distance <= 0.0100:
-            #write("1Smooth.txt", f"{ts},{ticker},{distance:.4f},{key}\n")
-            return distance                  # early return on first match
-        else:
-            pass
-            #write("2Smooth.txt", f"{ts},{ticker},{distance:.4f},{key}\n")
+            return distance
 
     return round(float(np.min(distances)), 4) if distances else 0
 

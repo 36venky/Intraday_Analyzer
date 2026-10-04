@@ -8,9 +8,10 @@ load_dotenv()
 from Data_Manager import *
 from Dependencies.Utils import *
 from Strategy import *
+from StrategyEngine import run_user_strategies
 
 # ── Set to True to bypass the market-hours check during testing ──────────
-TESTING = False
+TESTING = True
 
 _MARKET_START = dtime(9, 30)
 _MARKET_END   = dtime(14, 45)
@@ -37,11 +38,31 @@ def Analyzer(tickers):
     end = time.perf_counter()
     write("T(N).txt", f"{datetime.now().strftime('%H:%M:%S')},{end - start:.2f}\n")
 
+    # FIX #16 — wrap each ticker individually so one crash doesn't abort the loop
     for ticker in tickers:
-        Regression(ticker)
-        FiveEMA(ticker)
-        Ranges(ticker)
+        try:
+            Regression(ticker)
+        except Exception as exc:
+            logging.error(f"[Analyzer] Regression({ticker}) failed: {exc}", exc_info=True)
+        try:
+            FiveEMA(ticker)
+        except Exception as exc:
+            logging.error(f"[Analyzer] FiveEMA({ticker}) failed: {exc}", exc_info=True)
+        try:
+            Ranges(ticker)
+        except Exception as exc:
+            logging.error(f"[Analyzer] Ranges({ticker}) failed: {exc}", exc_info=True)
+        try:
+            Pump(ticker)
+        except Exception as exc:
+            logging.error(f"[Analyzer] Pump({ticker}) failed: {exc}", exc_info=True)
 
     scan_breakouts(tickers)
+
+    # ── User-defined strategies ───────────────────────────
+    try:
+        run_user_strategies(tickers)
+    except Exception as exc:
+        logging.error(f"[Analyzer] run_user_strategies failed: {exc}", exc_info=True)
 
     wait_until_next_candle("15m")

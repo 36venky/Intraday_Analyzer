@@ -9,39 +9,62 @@ A real-time intraday stock analysis system for NSE (Indian market) that scans **
 | Component | Description |
 |---|---|
 | **Analyzer Engine** | Downloads live OHLC data via yfinance, runs strategy logic on every closed 15m candle, and stores BUY/SELL signals |
-| **Concurrent Scanner** | Splits 1000+ tickers into 11 batches, runs each as an independent subprocess — all batches execute simultaneously |
+| **Concurrent Scanner** | Auto-discovers active batches from `tickers.json` and spawns one `worker.py` subprocess per batch — all batches run simultaneously |
 | **Signal Storage** | Persists signals to MongoDB (with market-hours gating) and flat-file logs under `Signals/` |
-| **Live Dashboard** | Streamlit multi-page app with real-time candlestick charts, market structure overlays, and a searchable signal feed |
+| **Live Dashboard** | Streamlit multi-page app with real-time candlestick charts, market structure overlays, a searchable signal feed, and a plain-English strategy builder |
+| **Strategy Engine** | Two-tier natural language parser that converts user-written plain-English strategies into structured JSON, evaluates them against live tickers, and fires alerts |
 
 ---
 
 ## 🏗️ Architecture
 
 ```
-Main.py                          ← Entry point; spawns all analyzer subprocesses
+Main.py                          ← Entry point; auto-discovers batches from tickers.json
+│                                  and spawns one worker.py subprocess per active batch
 │
-├── Dependencies/Modules/        ← 11 subprocess scripts (mod_10_20.py … mod_175_200.py)
-│   └── Each runs: while True → Analyzer(tickers) → wait_until_next_candle("15m")
+├── Dependencies/Modules/
+│   └── worker.py                ← Generic subprocess worker: while True → Analyzer(batch) → wait_next_candle("15m")
 │
-├── Analyzer.py                  ← Per-cycle logic: Download → Regression → FiveEMA → scan_breakouts
+├── Analyzer.py                  ← Per-cycle logic: Download → Regression → FiveEMA → scan_breakouts → run_user_strategies
 │
 ├── Data_Manager/
 │   ├── data.py                  ← yfinance bulk download, IST timezone handling, candle-close guard
-│   └── tickers.py               ← 1000+ NSE ticker symbols split into 11 lists
+│   ├── tickers.py               ← JSON-backed ticker registry with batch/active metadata
+│   ├── tickers.json             ← 1000+ NSE symbols: [{symbol, batch, active}, ...]
+│   ├── incremental.py           ← Incremental data update helpers
+│   └── store.py                 ← MARKET_DATA in-process cache
+│
+├── Strategy/
+│   ├── Regression.py            ← Linear regression slope + R² scanner
+│   ├── FiveEMA.py               ← 5-EMA momentum strategy
+│   ├── Breakout.py              ← Price breakout detection
+│   ├── Pump.py                  ← Pump/volume surge detection
+│   └── Ranges.py                ← Range / consolidation scanner
 │
 ├── Dictionary/
 │   ├── Structure/
-│   │   ├── Highs_Lows.py        ← Swing detection, confirmed swings, swing zone builder, PDH/PDL
-│   │   ├── FVG.py               ← Fair Value Gap detection (vectorized numpy), mitigation tracking
-│   │   └── Simmilar.py
+│   │   ├── Highs_Lows.py        ← Swing detection, confirmed swings, swing zones, PDH/PDL
+│   │   ├── FVG.py               ← Fair Value Gap detection (vectorised numpy), mitigation tracking
+│   │   ├── Demand_Zones.py      ← Demand / supply zone detection (multi-touch institutional zones)
+│   │   ├── OutLine.py           ← Outline / boundary structure helpers
+│   │   └── Simmilar.py          ← DTW-based pattern similarity matching
 │   └── Indicators/
 │       ├── EMA.py  RSI.py  VWAP.py  Volume.py
+│
+├── StrategyEngine/              ← User-defined strategy subsystem
+│   ├── parser.py                ← Tier 1: rule-based plain-English → structured JSON
+│   ├── llm_fallback.py          ← Tier 2: Gemini API fallback for unresolved conditions
+│   ├── evaluator.py             ← Computes live indicator values and checks conditions
+│   ├── runner.py                ← Plugs into Analyzer loop; fires alerts and stores signals
+│   ├── database.py              ← SQLite CRUD for saved user strategies
+│   ├── keywords.py              ← Operator synonyms, indicator map, shorthand conditions
+│   └── groups.py                ← Stock group → ticker list resolver
 │
 ├── Dependencies/
 │   ├── Features/
 │   │   ├── Database.py          ← MongoDB signal store/fetch/clear with market-hours guard
 │   │   ├── Initializer.py       ← SignalState dedup tracker, Daily_Data one-shot downloader
-│   │   ├── Messages.py          ← Telegram / notification dispatch
+│   │   ├── Messages.py          ← WhatsApp / Telegram notification dispatch
 │   │   └── Tax.py  Url.py  P&L_Plot.py
 │   └── Utils/
 │       ├── Loggings.py          ← Custom log levels (BUY/SELL/THREAD/CYCLE/INVALID/VALID), colour formatter
@@ -53,7 +76,8 @@ Main.py                          ← Entry point; spawns all analyzer subprocess
     ├── App.py                   ← Streamlit entry point (streamlit run Dashboard/App.py)
     ├── pages/
     │   ├── 1_📈_Graph.py        ← Live candlestick chart with market-hours auto-refresh
-    │   └── 2_📋_Signals.py      ← Searchable, filterable signal feed (auto-refreshes every 3s)
+    │   ├── 2_📋_Signals.py      ← Searchable, filterable signal feed (auto-refreshes every 3s)
+    │   └── 3_⚙️_Strategy_Builder.py  ← Plain-English strategy builder UI
     ├── Features/
     │   ├── render_dashboard.py  ← Plotly chart builder: candles, EMA, swing zones, PDH/PDL, trendlines
     │   ├── market_structure.py  ← Swing points, S/R levels, trendline fitting (R² scored), FVG zones
@@ -73,23 +97,41 @@ Main.py                          ← Entry point; spawns all analyzer subprocess
 - Support & resistance zones built from swing candles with breakout tracking
 - Trendline fitting using `sklearn.LinearRegression` with R² quality filter (≥0.85)
 
+**Demand & Supply Zones**
+- Base detection: tight consolidation (low body/range ratio) just before a strong impulsive move
+- Zone validation: only zones that have been re-entered ≥ 2 times are kept
+- Mitigation tracking: zones marked as violated when price closes fully through them
+- Multi-timeframe: scanned across `1d`, `4h`, and `15m`
+
 **Fair Value Gaps (FVG)**
-- Vectorized numpy detection of bullish and bearish gaps (3-candle pattern)
+- Vectorised numpy detection of bullish and bearish gaps (3-candle pattern)
 - Mitigation tracking: marks gaps as filled when price closes back inside
+
+**Pattern Similarity (DTW)**
+- `Dictionary/Structure/Simmilar.py` uses DTW-based distance to compare price patterns
+- Used by the `smooth_dist` indicator in the Strategy Engine
 
 **Data Pipeline**
 - Multi-interval download: `1m`, `15m`, `1h`, `1d`
 - 4h candles resampled from 1h data using NSE-accurate session windows (09:15–13:14, 13:15–15:30)
 - Candle-close guard: returns `df[:-1]` when the last candle hasn't closed yet
 - IST timezone handling throughout (UTC localize → Asia/Kolkata convert)
+- Ticker registry migrated to `tickers.json`: each entry carries `{symbol, batch, active}` — batches auto-discovered at startup, no manual mod_*.py files needed
 
 **Signal Deduplication**
 - `SignalState` class prevents the same signal firing on consecutive candles for the same ticker
 - `RollingSignal` scores momentum from the last 3 readings (mean diff + threshold checks)
 
+**User-Defined Strategy Engine**
+- Tier 1 (rule-based): offline, zero-cost parser maps plain-English fragments to structured `{indicator, operator, value}` dicts using keyword maps and regex
+- Tier 2 (LLM fallback): unresolved conditions are sent to Gemini 1.5 Flash to extract a structured condition — only failed fragments are sent, minimising API cost
+- 20+ supported indicators: `r2`, `volume_ratio`, `rsi`, `vwap`, `ema_5/9/21`, `ema_cross`, `candle_direction`, `price_vs_pdh`, `price_vs_4h_resistance`, `session_time`, and more
+- Special operators: `in_zone`, `above_zone`, `broke_above`, `broke_below`, `swept`, `bounced`, `rejected`, `retested`, `near_level`
+- AND / OR condition logic; per-strategy WhatsApp alert toggle; stock group scoping
+
 **Concurrency**
-- `subprocess.Popen` launches 11 independent processes, each handling ~90 tickers
-- `PYTHONPATH` propagated to subprocesses so imports resolve without `pip install -e .`
+- `Main.py` auto-discovers active batch numbers from `tickers.json` — no hardcoded list
+- `subprocess.Popen` launches one `worker.py` per batch with `PYTHONPATH` propagated
 
 **Logging**
 - Custom `logging` levels: `BUY (25)`, `SELL (26)`, `THREAD (27)`, `CYCLE (28)`, `INVALID (29)`, `VALID (30)`
@@ -112,6 +154,15 @@ Main.py                          ← Entry point; spawns all analyzer subprocess
 - Auto-refreshes every 3 seconds
 - Parses multiple log formats (Buy/Sell, Smooth, Regression, Valid, Count, Invalid)
 
+**Strategy Builder Page (`3_⚙️_Strategy_Builder.py`)**
+- Type a strategy in plain English (e.g. `"r2 above 0.90 and volume spike, buy"`)
+- Live parse preview: shows what the parser understood per condition with pass/fail icons
+- Tier badge: rule-based ⚡ / AI-assisted 🤖 / partial ⚠️
+- Stock group selector (NIFTY 50, NIFTY 100, Midcap, All, or custom comma-separated list)
+- WhatsApp alert toggle per strategy
+- Manage saved strategies: enable/disable, delete, view conditions inline
+- Test Now tab: runs a saved strategy immediately against live data with a per-ticker progress bar
+
 ---
 
 ## 🚀 Getting Started
@@ -119,7 +170,7 @@ Main.py                          ← Entry point; spawns all analyzer subprocess
 ### Prerequisites
 
 ```bash
-pip install yfinance pandas numpy streamlit plotly scikit-learn pymongo python-dotenv streamlit-autorefresh pytz
+pip install -r requirements.txt
 ```
 
 ### Environment Setup
@@ -128,6 +179,7 @@ Create a `.env` file in the project root:
 
 ```env
 MONGO_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/
+GEMINI_API_KEY=your_gemini_api_key_here   # optional — only needed for LLM fallback in Strategy Builder
 ```
 
 ### Run the Analyzer (market hours)
@@ -136,7 +188,7 @@ MONGO_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/
 python Main.py
 ```
 
-This spawns all 11 subprocess scanners. Each scanner downloads data and runs strategy logic on every closed 15-minute candle.
+Auto-discovers all active batches from `tickers.json` and spawns one subprocess worker per batch. Each worker downloads data and runs strategy logic on every closed 15-minute candle.
 
 ### Run the Dashboard
 
@@ -146,6 +198,19 @@ streamlit run Dashboard/App.py
 
 Navigate to `http://localhost:8501` in your browser.
 
+### Trail / Integration Tests
+
+```bash
+# Full StrategyEngine system test (parse → DB → evaluate → runner)
+python Trail/trail_strategy_engine.py
+
+# Parser unit test
+python StrategyEngine/parser.py
+
+# Evaluator unit test
+python StrategyEngine/evaluator.py
+```
+
 ---
 
 ## 📁 Data & Logs
@@ -154,7 +219,11 @@ Navigate to `http://localhost:8501` in your browser.
 |---|---|
 | `Signals/` | Flat-file signal logs written by each strategy (`Buy.txt`, `Sell.txt`, `Smooth.txt`, etc.) |
 | `Logs/Main.log` | Structured application log (all levels) |
-| `Data_Sets/breakout_data.db` | SQLite database for breakout pattern storage |
+| `Data_Sets/breakout_data.db` | SQLite: breakout pattern storage |
+| `Data_Sets/signals.db` | SQLite: built-in and user-strategy signal history |
+| `Data_Sets/user_strategies.db` | SQLite: saved user-defined strategies |
+| `Data_Sets/snapshots.db` | SQLite: data snapshots |
+| `Data_Manager/tickers.json` | JSON registry of all 1000+ tickers with batch and active metadata |
 
 ---
 
@@ -163,9 +232,11 @@ Navigate to `http://localhost:8501` in your browser.
 | Category | Library |
 |---|---|
 | Data | `yfinance`, `pandas`, `numpy` |
-| ML / Stats | `scikit-learn` (LinearRegression for trendlines) |
+| ML / Stats | `scikit-learn` (LinearRegression for trendlines), `dtaidistance` (DTW pattern matching), `hmmlearn` |
+| LLM | `google-generativeai` (Gemini 1.5 Flash — Tier 2 strategy parser fallback) |
 | Database | `pymongo` (MongoDB Atlas), `sqlite3` |
 | Dashboard | `streamlit`, `plotly` |
+| Alerts | `twilio` (WhatsApp), `requests` (Telegram) |
 | Concurrency | `subprocess`, Python standard library |
 | Config | `python-dotenv` |
 
@@ -173,4 +244,4 @@ Navigate to `http://localhost:8501` in your browser.
 
 ## 📈 Ticker Universe
 
-Covers **1000+ NSE-listed stocks** across large-cap, mid-cap, and small-cap segments including NIFTY 50 components (RELIANCE, TCS, INFY, SBIN, HDFC), sectoral picks (IRCTC, CGPOWER, SUZLON, ADANIGREEN), and high-liquidity small-caps — split into 11 ticker lists for parallel processing.
+Covers **1000+ NSE-listed stocks** across large-cap, mid-cap, and small-cap segments including NIFTY 50 components (RELIANCE, TCS, INFY, SBIN, HDFC), sectoral picks (IRCTC, CGPOWER, SUZLON, ADANIGREEN), and high-liquidity small-caps — stored in `tickers.json` with batch assignments for parallel processing. Batches are auto-discovered at startup; adding a ticker is a one-line JSON edit.

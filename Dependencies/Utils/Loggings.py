@@ -64,17 +64,23 @@ class ColorFormatter(logging.Formatter):
 
 
 # --- Setup logger ---
-#log_file = os.path.join(os.path.dirname(__file__), "Main.log")
-base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))  # project root
+# Uses a named logger ("MainLogger") instead of the root logger so that
+# calling basicConfig elsewhere (e.g. data.py) does NOT add a second
+# handler here.  propagate=False prevents the root logger from also
+# printing our messages.
+base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 log_file = os.path.join(base_dir, "Logs", "Main.log")
 os.makedirs(os.path.dirname(log_file), exist_ok=True)
 
 logger = logging.getLogger("MainLogger")
 logger.setLevel(logging.INFO)
+logger.propagate = False   # <-- FIX #25: stop double-logging to root logger
 
-file_handler = logging.FileHandler(log_file, encoding="utf-8")
-file_handler.setFormatter(logging.Formatter(
-    '%(asctime)s | %(levelname)s | %(message)s',
-    datefmt='%Y-%m-%d %H:%M:%S'
-))
-logger.addHandler(file_handler)
+# Add the file handler only once (guard against re-import in sub-processes)
+if not logger.handlers:
+    file_handler = logging.FileHandler(log_file, encoding="utf-8")
+    file_handler.setFormatter(logging.Formatter(
+        '%(asctime)s | %(levelname)s | %(message)s',
+        datefmt='%Y-%m-%d %H:%M:%S'
+    ))
+    logger.addHandler(file_handler)

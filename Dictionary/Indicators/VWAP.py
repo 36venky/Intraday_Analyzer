@@ -20,7 +20,15 @@ def VWAP(ticker: str, interval: str = "15m") -> pd.Series:
 
     tp = (df["High"] + df["Low"] + df["Close"]) / 3
 
-    date_key        = df.index.normalize()
+    # FIX #22 — always normalize on IST dates so the VWAP reset boundary
+    # matches the Indian session (09:15 IST), not UTC midnight.
+    _IST = "Asia/Kolkata"
+    try:
+        ist_index = df.index.tz_convert(_IST)
+    except Exception:
+        ist_index = df.index.tz_localize("UTC").tz_convert(_IST)
+
+    date_key        = ist_index.normalize()
     tp_vol          = tp * df["Volume"]
     cumvol_by_day   = df.groupby(date_key)["Volume"].cumsum()
     cumtpvol_by_day = tp_vol.groupby(date_key).cumsum()
