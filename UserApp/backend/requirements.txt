@@ -1,0 +1,27 @@
+# UserApp backend dependencies
+# Install with: pip install -r UserApp/backend/requirements.txt
+
+# ─── FastAPI & ASGI Server ─────────────────────────────────────────────────────
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+python-multipart==0.0.12
+
+# ─── Authentication & Security ─────────────────────────────────────────────────
+python-jose[cryptography]==3.3.0
+bcrypt==4.2.1
+passlib[bcrypt]==1.7.4
+
+# ─── Data Validation ───────────────────────────────────────────────────────────
+pydantic[email]==2.10.2
+
+# ─── Environment & Configuration ───────────────────────────────────────────────
+python-dotenv==1.2.1
+
+# ─── External Services ─────────────────────────────────────────────────────────
+twilio==9.8.8
+
+# ─── Shared Dependencies (from parent project) ─────────────────────────────────
+# These are imported from StrategyEngine - already in main requirements.txt
+# pandas>=2.0.0
+# numpy>=1.24.0
+# google-generativeai>=0.8.0  # For LLM fallback in strategy parser
