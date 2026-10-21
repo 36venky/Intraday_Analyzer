@@ -13,6 +13,7 @@ A real-time intraday stock analysis system for NSE (Indian market) that scans **
 | **Signal Storage** | Persists signals to MongoDB (with market-hours gating) and flat-file logs under `Signals/` |
 | **Live Dashboard** | Streamlit multi-page app with real-time candlestick charts, market structure overlays, a searchable signal feed, and a plain-English strategy builder |
 | **Strategy Engine** | Two-tier natural language parser that converts user-written plain-English strategies into structured JSON, evaluates them against live tickers, and fires alerts |
+| **UserApp** | Multi-user web application (React + FastAPI) that enables traders to build personal strategies and receive WhatsApp alerts — see `UserApp/README.md` |
 
 ---
 
@@ -72,19 +73,31 @@ Main.py                          ← Entry point; auto-discovers batches from ti
 │       ├── Smooth.py  Angle.py  Fluctuation.py  Percent.py  Xval.py
 │       └── Sleep.py  Write.py  Unique.py
 │
-└── Dashboard/
-    ├── App.py                   ← Streamlit entry point (streamlit run Dashboard/App.py)
-    ├── pages/
-    │   ├── 1_📈_Graph.py        ← Live candlestick chart with market-hours auto-refresh
-    │   ├── 2_📋_Signals.py      ← Searchable, filterable signal feed (auto-refreshes every 3s)
-    │   └── 3_⚙️_Strategy_Builder.py  ← Plain-English strategy builder UI
-    ├── Features/
-    │   ├── render_dashboard.py  ← Plotly chart builder: candles, EMA, swing zones, PDH/PDL, trendlines
-    │   ├── market_structure.py  ← Swing points, S/R levels, trendline fitting (R² scored), FVG zones
-    │   ├── fetch_clean_data.py  ← Cached yfinance fetch with IST conversion + market-hours filter
-    │   └── UI.py                ← Sidebar controls (ticker input, interval, period, indicators)
-    └── Utils/
-        └── signals.py           ← Signal file parser
+├── Dashboard/
+│   ├── App.py                   ← Streamlit entry point (streamlit run Dashboard/App.py)
+│   ├── pages/
+│   │   ├── 1_📈_Graph.py        ← Live candlestick chart with market-hours auto-refresh
+│   │   ├── 2_📋_Signals.py      ← Searchable, filterable signal feed (auto-refreshes every 3s)
+│   │   └── 3_⚙️_Strategy_Builder.py  ← Plain-English strategy builder UI
+│   ├── Features/
+│   │   ├── render_dashboard.py  ← Plotly chart builder: candles, EMA, swing zones, PDH/PDL, trendlines
+│   │   ├── market_structure.py  ← Swing points, S/R levels, trendline fitting (R² scored), FVG zones
+│   │   ├── fetch_clean_data.py  ← Cached yfinance fetch with IST conversion + market-hours filter
+│   │   └── UI.py                ← Sidebar controls (ticker input, interval, period, indicators)
+│   └── Utils/
+│       └── signals.py           ← Signal file parser
+│
+└── UserApp/                     ← Multi-user web application (see UserApp/README.md)
+    ├── backend/
+    │   ├── main.py              ← FastAPI server (port 8000)
+    │   ├── runner.py            ← Multi-user strategy runner (called from Analyzer.py)
+    │   ├── core/                ← JWT auth, password hashing, WhatsApp OTP
+    │   ├── db/                  ← SQLite CRUD (users, strategies, signals)
+    │   └── routes/              ← REST API endpoints
+    └── frontend/
+        ├── src/                 ← React app (Vite + Tailwind)
+        ├── pages/               ← Login, Register, Builder, Strategies, Feed, Profile
+        └── components/          ← UI components
 ```
 
 ---
@@ -178,8 +191,19 @@ pip install -r requirements.txt
 Create a `.env` file in the project root:
 
 ```env
+# MongoDB (for signal storage)
 MONGO_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/
-GEMINI_API_KEY=your_gemini_api_key_here   # optional — only needed for LLM fallback in Strategy Builder
+
+# Gemini API (optional — only needed for LLM fallback in Strategy Builder)
+# Get a free API key at https://aistudio.google.com/
+GEMINI_API_KEY=your_gemini_api_key_here
+
+# Twilio (for WhatsApp alerts)
+SID=your_twilio_account_sid
+TOKEN=your_twilio_auth_token
+
+# JWT Auth (required for UserApp)
+JWT_SECRET=your-long-random-string-at-least-32-characters
 ```
 
 ### Run the Analyzer (market hours)
@@ -197,6 +221,23 @@ streamlit run Dashboard/App.py
 ```
 
 Navigate to `http://localhost:8501` in your browser.
+
+### Run the UserApp (Multi-User Web Platform)
+
+See **[UserApp/README.md](UserApp/README.md)** for detailed setup instructions.
+
+**Quick start:**
+```bash
+# Backend (FastAPI)
+python -m uvicorn UserApp.backend.main:app --reload --port 8000
+
+# Frontend (React + Vite)
+cd UserApp/frontend
+npm install
+npm run dev
+```
+
+Then visit `http://localhost:5173` to register and build your personal strategies.
 
 ### Trail / Integration Tests
 
@@ -245,3 +286,21 @@ python StrategyEngine/evaluator.py
 ## 📈 Ticker Universe
 
 Covers **1000+ NSE-listed stocks** across large-cap, mid-cap, and small-cap segments including NIFTY 50 components (RELIANCE, TCS, INFY, SBIN, HDFC), sectoral picks (IRCTC, CGPOWER, SUZLON, ADANIGREEN), and high-liquidity small-caps — stored in `tickers.json` with batch assignments for parallel processing. Batches are auto-discovered at startup; adding a ticker is a one-line JSON edit.
+
+---
+
+## 🌐 Multi-User Web Platform (UserApp)
+
+The **UserApp** is a production-ready multi-tenant web application that allows traders to:
+
+- **Register & Authenticate**: Secure JWT-based authentication with bcrypt password hashing
+- **Build Personal Strategies**: Define strategies in plain English with live parse preview
+- **WhatsApp Integration**: OTP-based phone verification and personalized alerts (sub-30-second latency)
+- **Signal History**: View personal alert feed with search and filter capabilities
+- **Zero Server Access**: Users never need SSH or database access — everything through the web UI
+
+**Tech Stack**: React 18 + Vite + Tailwind CSS (frontend), FastAPI + SQLite (backend)
+
+**See [UserApp/README.md](UserApp/README.md) for complete documentation.**
+
+---

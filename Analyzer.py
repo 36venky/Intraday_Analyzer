@@ -59,10 +59,17 @@ def Analyzer(tickers):
 
     scan_breakouts(tickers)
 
-    # ── User-defined strategies ───────────────────────────
+    # ── User-defined strategies (legacy Streamlit dashboard) ──────────────
     try:
         run_user_strategies(tickers)
     except Exception as exc:
         logging.error(f"[Analyzer] run_user_strategies failed: {exc}", exc_info=True)
+
+    # ── User-app strategies (multi-user web app) ───────────────────────────
+    try:
+        from UserApp.backend.runner import run_user_app_strategies
+        run_user_app_strategies(tickers)
+    except Exception as exc:
+        logging.error(f"[Analyzer] run_user_app_strategies failed: {exc}", exc_info=True)
 
     wait_until_next_candle("15m")

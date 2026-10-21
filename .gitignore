@@ -41,8 +41,7 @@ Signals/
 *.swp
 
 # ─── Trail / Debug Folders ─────────────────────────────────────────────────────
-StrategyEngine/
-tests/
+react_dashboard
 Trail/
 Clean_Up.py
 pytest.ini
@@ -70,3 +69,69 @@ docker-compose.override.yml
 Thumbs.db
 .DS_Store
 desktop.ini
+
+
+# ─── Python Backend ────────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+*.egg
+.pytest_cache/
+
+# ─── SQLite Databases ──────────────────────────────────────────────────────────
+backend/data/*.db
+backend/data/*.db-shm
+backend/data/*.db-wal
+*.sqlite
+*.sqlite3
+
+# ─── Environment Variables & Secrets ───────────────────────────────────────────
+.env
+.env.*
+*.pem
+*.key
+
+# ─── Node.js / React Frontend ──────────────────────────────────────────────────
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+
+# ─── Build Artifacts ───────────────────────────────────────────────────────────
+build/
+dist/
+*.tsbuildinfo
+
+# ─── Logs ──────────────────────────────────────────────────────────────────────
+*.log
+logs/
+*.tmp
+*.temp
+
+# ─── IDE & OS ──────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── Testing & Coverage ────────────────────────────────────────────────────────
+coverage/
+.coverage
+htmlcov/
+.tox/
+
+# ─── Package Manager Lock Files (optional - uncomment if you want to ignore) ───
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
