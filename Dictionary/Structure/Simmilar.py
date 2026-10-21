@@ -376,159 +376,127 @@ def find_liquidity_sweeps(df, swings, tolerance_pct=0.001, lookback=None):
 
 
 # =========================================================
-# SECTION 3 — TICKER-LEVEL SWEEP SIGNAL
+# SECTION 3 — BAR-LEVEL SWEEP CONFIRMATION
 # =========================================================
 
 def is_sweeping(
-    ticker:        str,
-    interval:      str  = "15m",
-    lookback_bars: int  = 3,
-    tolerance_pct: float = 0.002,
-    swing_window:  int  = 3,
-    df:            pd.DataFrame | None = None,
-    swings:        list[dict]   | None = None,
-) -> dict:
+    level:               float,
+    breakout_candle_idx: int,
+    df:                  pd.DataFrame,
+) -> bool:
     """
-    Return whether the most recent `lookback_bars` candles sweep any
-    confirmed swing high or swing low for `ticker`.
+    Confirm whether a breakout candle is a *sweep* (liquidity grab) rather
+    than a genuine breakout.
 
-    A sweep is defined the same way as find_liquidity_sweeps:
-      SWEEP-LOW  : wick < swing low   AND close > swing low  (± tol)
-      SWEEP-HIGH : wick > swing high  AND close < swing high (± tol)
+    Definition
+    ----------
+    A sweep is confirmed when the candle **immediately after** the breakout
+    candle closes back on the opposite side of ``level``:
+
+    * High sweep  — breakout candle's High > level  AND
+                    next candle's Close < level
+    * Low  sweep  — breakout candle's Low  < level  AND
+                    next candle's Close > level
+
+    Direction is inferred automatically from the breakout candle:
+    if ``High > level`` it is treated as a high-sweep attempt;
+    if ``Low  < level`` it is treated as a low-sweep  attempt.
+    If both conditions hold (very wide candle straddling the level),
+    the dominant side — whichever wick extends further past the level —
+    is used.
 
     Parameters
     ----------
-    ticker        : yfinance-style symbol, e.g. "RELIANCE.NS"
-    interval      : timeframe to fetch, e.g. "15m", "1h", "4h"
-    lookback_bars : how many of the most-recent bars to inspect
-                    (default 3 — last 3 completed candles)
-    tolerance_pct : close-recovery tolerance (default 0.2 %)
-    swing_window  : window arg passed to get_confirmed_swings
-    df            : pre-fetched OHLCV dataframe (skips internal fetch)
-    swings        : pre-computed confirmed swings (skips internal computation)
+    level               : The price level being tested (swing high / swing low).
+    breakout_candle_idx : Integer position of the breakout candle in ``df``
+                          (0-based, same indexing as ``df.iloc``).
+    df                  : OHLCV DataFrame with at least High, Low, Close columns.
 
     Returns
     -------
-    {
-        "ticker"      : str,
-        "sweeping"    : bool,          # True if ANY sweep found in window
-        "sweep_high"  : bool,          # True if a sweep-HIGH was detected
-        "sweep_low"   : bool,          # True if a sweep-LOW  was detected
-        "details"     : list[dict],    # full sweep records (may be empty)
-                        each record: {
-                            "bar_idx", "sweep_type", "swing_price",
-                            "swing_idx", "wick_extent", "close"
-                        }
-    }
+    bool
+        ``True``  — the next candle confirms the sweep.
+        ``False`` — no sweep (genuine breakout, or not enough data).
 
-    Example
-    -------
-    >>> result = is_sweeping("RELIANCE.NS", interval="15m")
-    >>> if result["sweeping"]:
-    ...     print("Sweep detected:", result["details"])
+    Raises
+    ------
+    Does **not** raise; returns ``False`` on any invalid input with a warning.
+
+    Examples
+    --------
+    >>> swept = is_sweeping(level=520.0, breakout_candle_idx=42, df=df)
+    >>> if swept:
+    ...     print("Liquidity sweep confirmed — fade the move.")
     """
-    # ── fetch data if not provided ──
-    if df is None:
-        df = get_data(ticker, interval)
-
+    # ── guard: basic input validation ─────────────────────────────
     if df is None or df.empty:
-        logging.warning(f"is_sweeping [{ticker}]: no data available.")
-        return {
-            "ticker"    : ticker,
-            "sweeping"  : False,
-            "sweep_high": False,
-            "sweep_low" : False,
-            "details"   : [],
-        }
+        logging.warning("is_sweeping: df is None or empty.")
+        return False
 
-    # ── compute swings if not provided ──
-    if swings is None:
-        swings = get_confirmed_swings(
-            df,
-            window=swing_window,
-            significance=0.005,
-            confirm_pct=0.01,
+    if not isinstance(breakout_candle_idx, (int, np.integer)):
+        logging.warning("is_sweeping: breakout_candle_idx must be an integer.")
+        return False
+
+    n = len(df)
+
+    if breakout_candle_idx < 0 or breakout_candle_idx >= n:
+        logging.warning(
+            "is_sweeping: breakout_candle_idx %d out of range [0, %d).",
+            breakout_candle_idx, n,
         )
+        return False
 
-    if not swings:
-        return {
-            "ticker"    : ticker,
-            "sweeping"  : False,
-            "sweep_high": False,
-            "sweep_low" : False,
-            "details"   : [],
-        }
+    # need at least one candle after the breakout candle
+    next_idx = breakout_candle_idx + 1
+    if next_idx >= n:
+        logging.warning(
+            "is_sweeping: no candle after breakout_candle_idx %d — "
+            "cannot confirm sweep.",
+            breakout_candle_idx,
+        )
+        return False
 
-    opens  = df["Open"].to_numpy()
-    highs  = df["High"].to_numpy()
-    lows   = df["Low"].to_numpy()
-    closes = df["Close"].to_numpy()
-    n      = len(df)
+    # ── extract relevant values ───────────────────────────────────
+    brk_high  = float(df["High"].iat[breakout_candle_idx])
+    brk_low   = float(df["Low"].iat[breakout_candle_idx])
+    next_close = float(df["Close"].iat[next_idx])
 
-    # ── window: last `lookback_bars` completed candles (exclude live bar) ──
-    window_start = max(0, n - lookback_bars - 1)
-    window_end   = n - 1                          # exclude the open live candle
+    # ── guard: NaN ────────────────────────────────────────────────
+    if any(np.isnan(v) for v in (brk_high, brk_low, next_close, level)):
+        logging.warning("is_sweeping: NaN value encountered — returning False.")
+        return False
 
-    details: list[dict] = []
+    # ── infer direction ───────────────────────────────────────────
+    broke_high = brk_high > level   # candle pierced above level
+    broke_low  = brk_low  < level   # candle pierced below level
 
-    for s in swings:
-        swing_idx   = s["index"]
-        swing_price = s["price"]
-        swing_type  = s["type"]
+    if not broke_high and not broke_low:
+        # breakout candle never actually crossed the level
+        return False
 
-        # only check bars inside the recent window that come AFTER the swing
-        for i in range(max(window_start, swing_idx + 1), window_end):
+    if broke_high and broke_low:
+        # wide candle straddles level — use the side with the larger wick
+        high_wick = brk_high - level
+        low_wick  = level - brk_low
+        broke_high = high_wick >= low_wick
+        broke_low  = not broke_high
 
-            if swing_type == "low":
-                wick_below  = lows[i]   <  swing_price
-                close_above = closes[i] >  swing_price * (1.0 - tolerance_pct)
-                open_below  = opens[i]  <  swing_price
-                wick_touch  = lows[i]  <=  swing_price * (1.0 + tolerance_pct)
+    # ── confirmation: next candle closes back through level ───────
+    if broke_high:
+        # sweep of a high → next close must be BELOW level
+        confirmed = next_close < level
+    else:
+        # sweep of a low  → next close must be ABOVE level
+        confirmed = next_close > level
 
-                if wick_below and close_above and (open_below or wick_touch):
-                    details.append({
-                        "bar_idx"    : i,
-                        "sweep_type" : "sweep_low",
-                        "swing_price": swing_price,
-                        "swing_idx"  : swing_idx,
-                        "wick_extent": round(swing_price - lows[i], 2),
-                        "close"      : round(float(closes[i]), 2),
-                    })
-                    break   # one sweep per swing
-
-            else:  # high
-                wick_above  = highs[i]  >  swing_price
-                close_below = closes[i] <  swing_price * (1.0 + tolerance_pct)
-                open_above  = opens[i]  >  swing_price
-                wick_touch  = highs[i] >=  swing_price * (1.0 - tolerance_pct)
-
-                if wick_above and close_below and (open_above or wick_touch):
-                    details.append({
-                        "bar_idx"    : i,
-                        "sweep_type" : "sweep_high",
-                        "swing_price": swing_price,
-                        "swing_idx"  : swing_idx,
-                        "wick_extent": round(highs[i] - swing_price, 2),
-                        "close"      : round(float(closes[i]), 2),
-                    })
-                    break
-
-    sweep_high = any(d["sweep_type"] == "sweep_high" for d in details)
-    sweep_low  = any(d["sweep_type"] == "sweep_low"  for d in details)
-
-    result = {
-        "ticker"    : ticker,
-        "sweeping"  : len(details) > 0,
-        "sweep_high": sweep_high,
-        "sweep_low" : sweep_low,
-        "details"   : details,
-    }
-
-    logging.info(
-        f"is_sweeping [{ticker}|{interval}]: sweeping={result['sweeping']} "
-        f"high={sweep_high} low={sweep_low} ({len(details)} events)"
+    logging.debug(
+        "is_sweeping: level=%.4f  brk_idx=%d  broke_%s  next_close=%.4f  "
+        "confirmed=%s",
+        level, breakout_candle_idx,
+        "high" if broke_high else "low",
+        next_close, confirmed,
     )
-    return result
+    return confirmed
 
 
 # =========================================================
@@ -545,10 +513,10 @@ if __name__ == "__main__":
     from Dictionary.Indicators.EMA import EMA
 
     # ── config ──
-    TICKER   = "BLUESTONE.NS"
+    TICKER   = "HUHTAMAKI.NS"
     INTERVAL = "15m"
 
-    Download([TICKER], "20d")
+    Download([TICKER], "7d")
     download_daily_all([TICKER])
 
     df = get_data(TICKER, INTERVAL)

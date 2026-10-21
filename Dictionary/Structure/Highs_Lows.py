@@ -9,7 +9,6 @@ from Data_Manager import *
 # =========================================================
 
 _IST          = "Asia/Kolkata"
-_MARKET_OPEN  = (9, 30)   # HH, MM  — 09:30 IST
 _ZONE_LOOKBACK = 7        # candles to search for the 50%-cross candle
 
 
@@ -28,33 +27,26 @@ def _now_ist() -> pd.Timestamp:
     return pd.Timestamp.now(tz=_IST)
 
 
-def _is_live_today(intraday: pd.DataFrame | None, today) -> bool:
+def _ref_day_index(prev_df: pd.DataFrame, ticker: str) -> int | None:
     """
-    Return True if `intraday` contains at least one candle dated today (IST).
-    Gracefully returns False on any error or missing data.
-    """
-    if intraday is None or intraday.empty:
-        return False
-    try:
-        return today in _to_ist(intraday.index).date
-    except Exception:
-        return False
+    Return the iloc index of the reference trading day inside *prev_df*.
 
+    prev_df already contains ONLY completed trading days whose IST date is
+    strictly before today (the ``daily_ist_dates < today`` filter upstream
+    handles this).  Therefore:
 
-def _ref_day_index(prev_df: pd.DataFrame, ticker: str, live_today: bool) -> int | None:
-    """
-    Resolve which completed-day row to use as the reference.
+      • iloc[-1] is always the most-recent completed trading day — whether
+        that is yesterday, last Friday before a weekend, or the last trading
+        day before a multi-day holiday.
 
-    Rules:
-      - live_today=True  → iloc[-1]  (yesterday)
-      - live_today=False → iloc[-2]  (day-before-yesterday); needs ≥2 rows
+    There is no need for an iloc[-2] path: the ``< today`` date filter
+    already excludes any in-progress candle that yfinance may return for
+    the current session.
     """
-    if live_today:
-        return -1
-    if len(prev_df) < 2:
-        logging.warning(f"{ticker}: not enough daily history for pre-market PDH/PDL.")
+    if prev_df.empty:
+        logging.warning(f"{ticker}: no completed daily candles for PDH/PDL.")
         return None
-    return -2
+    return -1
 
 
 # =========================================================
@@ -63,15 +55,17 @@ def _ref_day_index(prev_df: pd.DataFrame, ticker: str, live_today: bool) -> int 
 
 def previous_day_levels(ticker: str) -> tuple[float | None, float | None]:
     """
-    Return (PDH, PDL) for the correct reference trading day.
+    Return (PDH, PDL) for the last completed trading day.
 
-    Reference-day selection (IST):
-      - After 09:30 AND live intraday candle present for today
-            → yesterday  (iloc[-1] of completed days)
-      - Before 09:30 OR no live intraday data yet
-            → day-before-yesterday (iloc[-2] of completed days)
+    'Last completed trading day' = the most-recent row in the 1d data
+    whose IST date is strictly before today.  yfinance only returns rows
+    for actual trading days, so weekends and holidays are naturally absent —
+    iloc[-1] of the filtered frame is always the correct reference day
+    regardless of whether today is a Monday, a post-holiday, or mid-session.
 
-    'Completed days' = all 1d candles whose IST date < today.
+    The ``daily_ist_dates < today`` filter also excludes any in-progress
+    daily candle that yfinance may emit for the current session, so there is
+    no need to probe intraday data or apply different logic pre/post market.
     """
     from Data_Manager.data import MARKET_DATA
 
@@ -80,29 +74,20 @@ def previous_day_levels(ticker: str) -> tuple[float | None, float | None]:
         logging.warning(f"{ticker}: daily data unavailable.")
         return None, None
 
-    now        = _now_ist()
-    today      = now.date()
-    market_open = now.replace(hour=_MARKET_OPEN[0], minute=_MARKET_OPEN[1],
-                               second=0, microsecond=0)
+    today = _now_ist().date()
 
-    # All fully-closed daily candles
+    # Normalise 1d index to IST, then compare as ISO strings to avoid
+    # silent numpy date-object equality issues.
     try:
-        daily_ist_dates = _to_ist(raw.index).date
+        d1_ist = _to_ist(raw.index)
     except Exception:
-        daily_ist_dates = raw.index.date
+        d1_ist = raw.index
 
-    prev_df = raw[daily_ist_dates < today]
-    if prev_df.empty:
-        logging.warning(f"{ticker}: no completed daily candles.")
-        return None, None
+    today_str      = today.isoformat()
+    daily_ist_strs = d1_ist.strftime("%Y-%m-%d")
+    prev_df        = raw[daily_ist_strs < today_str]
 
-    # Live-data probe: prefer 15m, fall back to 5m / 1m
-    intraday = (
-        MARKET_DATA.get(ticker, {}).get("15m")
-    )
-    live_today = (now >= market_open) and _is_live_today(intraday, today)
-
-    iloc_idx = _ref_day_index(prev_df, ticker, live_today)
+    iloc_idx = _ref_day_index(prev_df, ticker)
     if iloc_idx is None:
         return None, None
 
@@ -548,28 +533,35 @@ def plot_swing_zones(
         ax.add_collection(PatchCollection(bear_patches, facecolor=BEAR_C,
                                           edgecolor=BEAR_C, linewidth=0.4, zorder=3))
 
-    # ── reference-day vertical boundary lines ──
+    # ── reference-day vertical boundary lines + PDH/PDL ──
+    # Derive both from the same source so vertical lines and horizontal
+    # levels always reference the identical trading day.
     now_ist   = _now_ist()
     today_ist = now_ist.date()
-    market_open_ts = now_ist.replace(
-        hour=_MARKET_OPEN[0], minute=_MARKET_OPEN[1], second=0, microsecond=0
-    )
 
     try:
         bar_ist_dates = _to_ist(df.index).date
     except Exception:
         bar_ist_dates = df.index.date
 
-    live_today = (now_ist >= market_open_ts) and (today_ist in bar_ist_dates)
+    # Last completed trading day visible in the intraday df
     prev_dates = sorted({d for d in bar_ist_dates if d < today_ist})
 
-    if prev_dates:
-        if live_today:
-            ref_day = prev_dates[-1]
-        else:
-            ref_day = prev_dates[-2] if len(prev_dates) >= 2 else prev_dates[-1]
+    pdh: float | None = None
+    pdl: float | None = None
 
-        ref_mask    = bar_ist_dates == ref_day
+    # ISO strings for robust date comparison throughout this block
+    try:
+        bar_ist_strs = _to_ist(df.index).strftime("%Y-%m-%d")
+    except Exception:
+        bar_ist_strs = df.index.strftime("%Y-%m-%d")
+
+    if prev_dates:
+        ref_day     = prev_dates[-1]
+        ref_day_str = ref_day.isoformat()
+
+        # ── vertical day-boundary lines ──
+        ref_mask    = bar_ist_strs == ref_day_str
         ref_indices = np.where(ref_mask)[0]
         if len(ref_indices) > 0:
             pd_start = int(ref_indices[0])
@@ -583,6 +575,45 @@ def plot_swing_zones(
                 f"Prev Day  {ref_day.strftime('%d %b')}",
                 color=VLINE_CLR, fontsize=7, alpha=0.6,
                 ha="center", va="top", zorder=7,
+            )
+
+        # ── PDH / PDL from the same ref_day using the 1d store ──
+        from Data_Manager.data import MARKET_DATA as _MD
+        raw_1d = _MD.get(ticker, {}).get("1d")
+        if raw_1d is not None and not raw_1d.empty:
+            try:
+                d1_ist   = _to_ist(raw_1d.index)
+                d1_strs  = d1_ist.strftime("%Y-%m-%d")
+                ref_rows = raw_1d[d1_strs == ref_day_str]
+
+                if not ref_rows.empty:
+                    pdh = float(ref_rows["High"].iloc[-1])
+                    pdl = float(ref_rows["Low"].iloc[-1])
+                else:
+                    all_strs = raw_1d.index.strftime("%Y-%m-%d") if hasattr(raw_1d.index, 'strftime') else d1_strs
+                    mask     = all_strs == ref_day_str
+                    if mask.any():
+                        row = raw_1d[mask].iloc[-1]
+                        pdh = float(row["High"])
+                        pdl = float(row["Low"])
+
+            except Exception as e:
+                logging.warning(f"{ticker}: PDH/PDL lookup error — {e}")
+
+        # Last-resort: read directly from intraday df on ref_day
+        if pdh is None:
+            ref_intra = df[bar_ist_strs == ref_day_str]
+            if not ref_intra.empty:
+                pdh = float(ref_intra["High"].max())
+                pdl = float(ref_intra["Low"].min())
+                logging.info(
+                    f"{ticker}: PDH/PDL fallback from intraday ref_day={ref_day} "
+                    f"| PDH={pdh:.2f}  PDL={pdl:.2f}"
+                )
+        else:
+            logging.info(
+                f"{ticker}: PDH/PDL ref_day={ref_day} "
+                f"| PDH={pdh:.2f}  PDL={pdl:.2f}"
             )
 
     # ── zone rectangles ──
@@ -624,7 +655,6 @@ def plot_swing_zones(
                             ha="center", fontsize=7, color=LOW_CLR)
 
     # ── PDH / PDL horizontal lines ──
-    pdh, pdl = previous_day_levels(ticker)
     if pdh is not None and pdl is not None:
         ax.axhline(pdh, color=PDH_CLR, lw=1.2, ls="--", alpha=0.85, zorder=9)
         ax.text(last_x, pdh, f" PDH {pdh:.2f}",
@@ -702,14 +732,14 @@ def plot_swing_zones(
 # =========================================================
 
 if __name__ == "__main__":
-    from Data_Manager import Download
+    from Data_Manager import Download, download_daily_all, get_data
 
-    tickers = ["USHAMART.NS"]
-    Download(tickers, "6d")
+    tickers = ["HUHTAMAKI.NS"]
+    Download(tickers, "7d")
     download_daily_all(tickers)
 
     for ticker in tickers:
-        df = get_data(ticker, "15m")
+        df = get_data(ticker, "1d")
         if df is None or df.empty:
             print(f"{ticker} — no data.")
             continue
