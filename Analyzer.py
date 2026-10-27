@@ -11,7 +11,7 @@ from Strategy import *
 from StrategyEngine import run_user_strategies
 
 # ── Set to True to bypass the market-hours check during testing ──────────
-TESTING = True
+TESTING = False
 
 _MARKET_START = dtime(9, 30)
 _MARKET_END   = dtime(14, 45)
@@ -56,6 +56,14 @@ def Analyzer(tickers):
             Pump(ticker)
         except Exception as exc:
             logging.error(f"[Analyzer] Pump({ticker}) failed: {exc}", exc_info=True)
+        try:
+            HW_Confluence(ticker)
+        except Exception as exc:
+            logging.error(f"[Analyzer] HW_Confluence({ticker}) failed: {exc}", exc_info=True)
+        try:
+            OpeningSweep(ticker)
+        except Exception as exc:
+            logging.error(f"[Analyzer] OpeningSweep({ticker}) failed: {exc}", exc_info=True)
 
     scan_breakouts(tickers)
 
