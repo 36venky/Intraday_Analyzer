@@ -455,12 +455,12 @@ def plot_fvg(df: pd.DataFrame, fvg_df: pd.DataFrame,
 if __name__ == "__main__":
     from Data_Manager import Download, download_daily_all
 
-    tickers = ["AKUMS.NS"]
+    tickers = ["ETERNAL.NS"]
     Download(tickers)
     download_daily_all(tickers)
 
     for ticker in tickers:
-        df = get_data(ticker, "15m")
+        df = get_data(ticker, "1h")
         if df is None or df.empty:
             print(f"{ticker} — no data.")
             continue

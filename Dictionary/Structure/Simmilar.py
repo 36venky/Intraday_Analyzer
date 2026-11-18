@@ -513,7 +513,7 @@ if __name__ == "__main__":
     from Dictionary.Indicators.EMA import EMA
 
     # ── config ──
-    TICKER   = "HUHTAMAKI.NS"
+    TICKER   = "LEMONTREE.NS"
     INTERVAL = "15m"
 
     Download([TICKER], "7d")

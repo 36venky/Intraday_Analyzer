@@ -203,7 +203,7 @@ def get_significant_swings(
 
 
 # =========================================================
-# CONFIRMED SWINGS  (1 % follow-through + extreme dedup)
+# CONFIRMED SWINGS  (1 % follow-through + extreme dedup + weights)
 # =========================================================
 
 def get_confirmed_swings(
@@ -218,8 +218,9 @@ def get_confirmed_swings(
       2. O(n) forward scan: confirm each point by the *immediately following*
          opposing swing moving > confirm_pct
       3. Dedup remaining consecutive same-type → keep extreme
+      4. Calculate weight = % diff to next opposite peak
 
-    Returns list of { 'index', 'price', 'type' }.
+    Returns list of { 'index', 'price', 'type', 'weight' }.
     """
     sig = get_significant_swings(df, window=window, significance=significance)
     if not sig:
@@ -251,6 +252,20 @@ def get_confirmed_swings(
             result.append(p)
         else:
             _keep_extreme(result, p)
+
+    # ── Step 4: Calculate weights (% diff to next opposite peak) ──
+    for i in range(len(result)):
+        point = result[i]
+        weight = 0.0
+        
+        # Find next opposite peak
+        for j in range(i + 1, len(result)):
+            nxt = result[j]
+            if nxt["type"] != point["type"]:
+                weight = abs(nxt["price"] - point["price"]) / point["price"] * 100
+                break
+        
+        point["weight"] = round(weight, 2)
 
     return result
 
@@ -342,6 +357,74 @@ def build_swing_zones(df: pd.DataFrame, swings: list[dict]) -> list[dict]:
         })
 
     return zones
+
+
+# =========================================================
+# HIGH-WEIGHT CONFLUENCE LEVELS (horizontal lines)
+# =========================================================
+
+def get_high_weight_confluence(
+    swings:    list[dict],
+    min_weight: float = 5.0,
+    tolerance: float = 0.005,
+) -> dict[str, list[float]]:
+    """
+    Find confluence zones where 2+ highs/lows with weight > min_weight
+    are within tolerance of each other.
+    
+    Parameters
+    ----------
+    swings      : output of get_confirmed_swings()
+    min_weight  : minimum weight threshold (default 5.0%)
+    tolerance   : max relative price difference (default 0.005 = 0.5%)
+    
+    Returns
+    -------
+    {
+        "highs": [245.42, 251.80, ...],   # confluent high levels
+        "lows" : [238.10, 230.55, ...],   # confluent low levels
+    }
+    """
+    # Filter swings by weight
+    highs = sorted(
+        [s for s in swings if s["type"] == "high" and s.get("weight", 0) > min_weight],
+        key=lambda s: s["price"],
+    )
+    lows = sorted(
+        [s for s in swings if s["type"] == "low" and s.get("weight", 0) > min_weight],
+        key=lambda s: s["price"],
+    )
+    
+    def _cluster(points: list[dict]) -> list[float]:
+        if not points:
+            return []
+        
+        clusters: list[list[dict]] = []
+        current:  list[dict]       = [points[0]]
+        
+        for pt in points[1:]:
+            ref  = current[0]["price"]           # anchor = lowest member
+            diff = abs(pt["price"] - ref) / ref
+            if diff <= tolerance:
+                current.append(pt)
+            else:
+                clusters.append(current)
+                current = [pt]
+        clusters.append(current)
+        
+        result: list[float] = []
+        for group in clusters:
+            if len(group) < 2:
+                continue                          # need 2+ for confluence
+            prices = [g["price"] for g in group]
+            result.append(round(sum(prices) / len(prices), 2))
+        
+        return result
+    
+    return {
+        "highs": _cluster(highs),
+        "lows" : _cluster(lows),
+    }
 
 
 # =========================================================
@@ -450,11 +533,12 @@ def plot_swing_zones(
     zones:       list[dict] | None = None,
     ranges:      dict | None = None,
     show_ranges: bool = True,
+    show_high_weight_confluence: bool = True,
 ) -> None:
     """
     Render a dark-theme candlestick chart with swing-high/low zone overlays,
-    swing diamond markers, PDH / PDL reference lines, and common-range
-    confluence dotted horizontal lines.
+    swing diamond markers, PDH / PDL reference lines, common-range
+    confluence dotted horizontal lines, and high-weight confluence lines.
 
     Parameters
     ----------
@@ -464,6 +548,7 @@ def plot_swing_zones(
     zones       : pre-computed zones  (optional; derived from swings if not supplied)
     ranges      : output of get_common_ranges() (optional; computed if not supplied)
     show_ranges : if False, confluent high/low dotted lines are hidden (default True)
+    show_high_weight_confluence : if True, show solid lines for high-weight confluence (default True)
     """
     import matplotlib.pyplot as plt
     import matplotlib.patches as mpatches
@@ -483,6 +568,8 @@ def plot_swing_zones(
     VLINE_CLR   = "#ffffff"
     CR_HIGH_CLR = "#ff6b6b"   # common range — highs (dotted)
     CR_LOW_CLR  = "#69f0ae"   # common range — lows  (dotted)
+    HW_HIGH_CLR = "#ff1744"   # high-weight confluence — highs (solid)
+    HW_LOW_CLR  = "#00e676"   # high-weight confluence — lows  (solid)
 
     if swings is None:
         swings = get_confirmed_swings(df, window=3, significance=0.005, confirm_pct=0.01)
@@ -490,6 +577,9 @@ def plot_swing_zones(
         zones = build_swing_zones(df, swings)
     if ranges is None:
         ranges = get_common_ranges(swings)
+    
+    # Compute high-weight confluence levels
+    hw_confluence = get_high_weight_confluence(swings, min_weight=5.0, tolerance=0.005)
 
     opens  = df["Open"].to_numpy()
     highs  = df["High"].to_numpy()
@@ -633,7 +723,7 @@ def plot_swing_zones(
         ax.plot([z["left"], z["right"]], [z["bottom"], z["bottom"]],
                 color=clr, lw=0.9, alpha=ea, zorder=5)
 
-    # ── swing diamond markers (vectorised scatter) ──
+    # ── swing diamond markers with weight info (vectorised scatter) ──
     if swings:
         hi_swings  = [s for s in swings if s["type"] == "high"]
         lo_swings  = [s for s in swings if s["type"] == "low"]
@@ -641,18 +731,24 @@ def plot_swing_zones(
             hx = [s["index"] for s in hi_swings]
             hy = [s["price"] for s in hi_swings]
             ax.scatter(hx, hy, color=HIGH_CLR, marker="D", s=70, zorder=8)
-            for x, y in zip(hx, hy):
-                ax.annotate(f"{y:.2f}", xy=(x, y),
+            for s in hi_swings:
+                x, y = s["index"], s["price"]
+                weight = s.get("weight", 0.0)
+                label = f"{y:.2f}\n({weight:.1f}%)"
+                ax.annotate(label, xy=(x, y),
                             xytext=(0, 9), textcoords="offset points",
-                            ha="center", fontsize=7, color=HIGH_CLR)
+                            ha="center", fontsize=6.5, color=HIGH_CLR)
         if lo_swings:
             lx = [s["index"] for s in lo_swings]
             ly = [s["price"] for s in lo_swings]
             ax.scatter(lx, ly, color=LOW_CLR, marker="D", s=70, zorder=8)
-            for x, y in zip(lx, ly):
-                ax.annotate(f"{y:.2f}", xy=(x, y),
-                            xytext=(0, -13), textcoords="offset points",
-                            ha="center", fontsize=7, color=LOW_CLR)
+            for s in lo_swings:
+                x, y = s["index"], s["price"]
+                weight = s.get("weight", 0.0)
+                label = f"{y:.2f}\n({weight:.1f}%)"
+                ax.annotate(label, xy=(x, y),
+                            xytext=(0, -17), textcoords="offset points",
+                            ha="center", fontsize=6.5, color=LOW_CLR)
 
     # ── PDH / PDL horizontal lines ──
     if pdh is not None and pdl is not None:
@@ -681,6 +777,32 @@ def plot_swing_zones(
                 last_x, mid,
                 f"  R·L  {mid:.2f}",
                 color=CR_LOW_CLR, fontsize=7, va="top", ha="right", zorder=10,
+            )
+
+    # ── high-weight confluence lines (solid, weight > 5%) ──
+    if show_high_weight_confluence:
+        for mid in hw_confluence.get("highs", []):
+            ax.axhline(mid, color=HW_HIGH_CLR, lw=1.5, ls="-",
+                       alpha=0.85, zorder=11)
+            ax.text(
+                2, mid,
+                f"HW·H {mid:.2f}",
+                color=HW_HIGH_CLR, fontsize=7, va="center", ha="left", 
+                fontweight="normal", zorder=12,
+                bbox=dict(boxstyle="round,pad=0.2", facecolor="#1e1e1e", 
+                         edgecolor=HW_HIGH_CLR, alpha=0.7, linewidth=0.8)
+            )
+
+        for mid in hw_confluence.get("lows", []):
+            ax.axhline(mid, color=HW_LOW_CLR, lw=1.5, ls="-",
+                       alpha=0.85, zorder=11)
+            ax.text(
+                2, mid,
+                f"HW·L {mid:.2f}",
+                color=HW_LOW_CLR, fontsize=7, va="center", ha="left",
+                fontweight="normal", zorder=12,
+                bbox=dict(boxstyle="round,pad=0.2", facecolor="#1e1e1e", 
+                         edgecolor=HW_LOW_CLR, alpha=0.7, linewidth=0.8)
             )
 
     # ── X-axis timestamps ──
@@ -712,6 +834,16 @@ def plot_swing_zones(
             mpatches.Patch(color=CR_LOW_CLR, alpha=0.9,
                            label=f"Confluent Low   ({len(ranges['lows'])} level{'s' if len(ranges['lows']) > 1 else ''})"),
         )
+    if show_high_weight_confluence and hw_confluence.get("highs"):
+        legend_handles.append(
+            mpatches.Patch(color=HW_HIGH_CLR, alpha=0.95,
+                           label=f"HW High (>5%, {len(hw_confluence['highs'])} level{'s' if len(hw_confluence['highs']) > 1 else ''})"),
+        )
+    if show_high_weight_confluence and hw_confluence.get("lows"):
+        legend_handles.append(
+            mpatches.Patch(color=HW_LOW_CLR, alpha=0.95,
+                           label=f"HW Low (>5%, {len(hw_confluence['lows'])} level{'s' if len(hw_confluence['lows']) > 1 else ''})"),
+        )
     ax.legend(handles=legend_handles, fontsize=8,
               facecolor="#1e1e1e", edgecolor="#444444",
               labelcolor="#e0e0e0", loc="upper left")
@@ -734,7 +866,7 @@ def plot_swing_zones(
 if __name__ == "__main__":
     from Data_Manager import Download, download_daily_all, get_data
 
-    tickers = ["HUHTAMAKI.NS"]
+    tickers = ["DCXINDIA.NS"]
     Download(tickers, "7d")
     download_daily_all(tickers)
 
