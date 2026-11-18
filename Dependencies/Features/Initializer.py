@@ -51,7 +51,7 @@ _initialized = False   # ensures it runs only once per session
 def Daily_Data(tickers):
     """
     Runs once when execution starts between 9:30 and 9:45.
-    Downloads 1d data for all tickers.
+    Downloads 1d data for all tickers and computes HW confluence levels.
     Call reset_session() before this to wipe previous state.
     """
     global _initialized
@@ -63,6 +63,51 @@ def Daily_Data(tickers):
     logging.info("🔄 Daily_Data running...")
 
     download_daily_all(tickers)
+    
+    # Download 4h and 1h data needed for HW confluence
+    try:
+        logging.info("🔄 Downloading 4h and 1h data for HW confluence...")
+        from Data_Manager.data import MARKET_DATA
+        import yfinance as yf
+        import pandas as pd
+        
+        for ticker in tickers:
+            try:
+                # Download 4h data (last 60 days)
+                stock_4h = yf.Ticker(ticker)
+                df_4h = stock_4h.history(period="60d", interval="1h")
+                if not df_4h.empty:
+                    # Resample to 4h
+                    df_4h_resampled = df_4h.resample('4h').agg({
+                        'Open': 'first',
+                        'High': 'max',
+                        'Low': 'min',
+                        'Close': 'last',
+                        'Volume': 'sum'
+                    }).dropna()
+                    MARKET_DATA[ticker]["4h"] = df_4h_resampled
+                
+                # Download 1h data (last 30 days)
+                df_1h = stock_4h.history(period="30d", interval="1h")
+                if not df_1h.empty:
+                    MARKET_DATA[ticker]["1h"] = df_1h
+                    
+            except Exception as e:
+                logging.warning(f"Failed to download 4h/1h for {ticker}: {e}")
+                continue
+        
+        logging.info("✅ 4h and 1h data downloaded.")
+    except Exception as e:
+        logging.error(f"❌ 4h/1h download failed: {e}", exc_info=True)
+    
+    # Compute HW confluence levels for all tickers
+    try:
+        from Data_Manager.hw_confluence import compute_all_hw_confluence
+        logging.info("🔄 Computing HW confluence levels...")
+        compute_all_hw_confluence(tickers)
+        logging.info("✅ HW confluence levels computed.")
+    except Exception as e:
+        logging.error(f"❌ HW confluence computation failed: {e}", exc_info=True)
 
     _initialized = True
     logging.info("✅ Daily_Data complete.")
