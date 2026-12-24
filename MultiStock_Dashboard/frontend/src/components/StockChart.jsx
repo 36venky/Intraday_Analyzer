@@ -325,7 +325,7 @@ const StockChart = ({ ticker }) => {
       const vwapSeries = chartRef.current.addLineSeries({
         color: '#bb86fc',
         lineWidth: 2,
-        lineStyle: 2, // dashed
+        lineStyle: 0, // solid
         priceLineVisible: false, // No horizontal line
         lastValueVisible: true,
         title: '', // Empty title - only show price value
