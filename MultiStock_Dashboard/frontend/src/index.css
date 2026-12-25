@@ -14,6 +14,7 @@
       sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    font-size: 13px;
   }
 
   code {
@@ -57,9 +58,9 @@
 
   /* Button styles */
   .btn {
-    @apply px-3 py-1.5 rounded bg-chart-surface hover:bg-chart-hover 
-           text-chart-text text-sm font-medium transition-colors 
-           border border-chart-border;
+    @apply px-2 py-1 rounded bg-chart-surface hover:bg-chart-hover 
+           text-chart-text text-xs font-medium transition-colors 
+           border border-chart-border/30;
   }
 
   .btn-primary {
@@ -68,19 +69,19 @@
 
   /* Compact button sizes */
   .btn-sm {
-    @apply px-2 py-1 text-xs;
+    @apply px-1.5 py-0.5 text-[10px];
   }
 
   /* Input styles */
   .input {
-    @apply bg-chart-surface border border-chart-border rounded px-3 py-2 
+    @apply bg-chart-surface border border-chart-border/30 rounded px-2 py-1.5 
            text-chart-text placeholder-chart-text-secondary 
-           focus:outline-none focus:ring-2 focus:ring-chart-up/50 text-sm;
+           focus:outline-none focus:ring-1 focus:ring-chart-up/50 text-xs;
   }
 
   /* Card styles */
   .card {
-    @apply bg-chart-surface border border-chart-border rounded-lg p-4;
+    @apply bg-chart-surface border border-chart-border/30 rounded p-3;
   }
 
   /* Sidebar animations */

@@ -1,16 +1,23 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
-const useDashboardStore = create((set) => ({
-  // Watchlist
-  tickers: [],
-  setTickers: (tickers) => set({ tickers }),
-
-  // Timeframe
+const useDashboardStore = create((set, get) => ({
+  // Timeframe - no period, auto-calculated based on interval
   interval: '15m',
-  period: '1d',
   setInterval: (interval) => set({ interval }),
-  setPeriod: (period) => set({ period }),
+
+  // Helper to get max period for interval
+  getPeriod: (interval) => {
+    const periodMap = {
+      '1m': '60d',   // 60 days for 1min
+      '5m': '60d',   // 60 days for 5min
+      '15m': '60d',  // 60 days for 15min
+      '1h': '60d',   // 60 days for 1hr
+      '4h': '60d',   // 60 days for 4hr
+      '1d': '1y',    // 1 year for daily
+    }
+    return periodMap[interval] || '60d'
+  },
 
   // Refresh rate (seconds)
   refreshRate: 30,
@@ -39,20 +46,17 @@ const useDashboardStore = create((set) => ({
     demandSupply: false,
     hwLevels: false,
     
-    // Volume
-    showVolume: true,
-    volumeEma: true,
-    
     // Chart type
     candlestick: true, // false = line chart
   },
   
-  toggleIndicator: (key) => set((state) => ({
-    indicators: {
+  toggleIndicator: (key) => set((state) => {
+    const newIndicators = {
       ...state.indicators,
       [key]: !state.indicators[key]
     }
-  })),
+    return { indicators: newIndicators }
+  }),
   
   setIndicator: (key, value) => set((state) => ({
     indicators: {
@@ -60,30 +64,22 @@ const useDashboardStore = create((set) => ({
       [key]: value
     }
   })),
+  
+  setAllIndicators: (indicators) => set({ indicators }),
 
-  // Chart expansion state (ticker => height)
+  // Chart expansion state (ticker => boolean)
   expandedCharts: {},
   
-  toggleChartExpansion: (ticker) => set((state) => {
-    const currentHeight = state.expandedCharts[ticker] || 400
-    const newHeight = currentHeight === 400 ? 600 : currentHeight === 600 ? 800 : 400
-    
-    return {
-      expandedCharts: {
-        ...state.expandedCharts,
-        [ticker]: newHeight
-      }
+  toggleChartExpansion: (ticker) => set((state) => ({
+    expandedCharts: {
+      ...state.expandedCharts,
+      [ticker]: !state.expandedCharts[ticker]
     }
-  }),
+  })),
 
   // Market status
   isMarketOpen: false,
   setMarketOpen: (isOpen) => set({ isMarketOpen: isOpen }),
-  
-  // Sidebar state
-  sidebarOpen: true,
-  toggleSidebar: () => set((state) => ({ sidebarOpen: !state.sidebarOpen })),
-  setSidebarOpen: (isOpen) => set({ sidebarOpen: isOpen }),
 }))
 
 export default useDashboardStore

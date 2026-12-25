@@ -6,21 +6,15 @@ import useDashboardStore from '../store/dashboardStore'
 
 const StockChart = ({ ticker }) => {
   const chartContainerRef = useRef(null)
-  const volumeContainerRef = useRef(null)
   const chartRef = useRef(null)
-  const volumeChartRef = useRef(null)
   const candlestickSeriesRef = useRef(null)
   const lineSeriesRef = useRef(null)
-  const volumeSeriesRef = useRef(null)
   const emaSeriesRefs = useRef({})
   
   const { stockData, indicatorData, isLoading, error } = useStockData(ticker)
   const expandedCharts = useDashboardStore((state) => state.expandedCharts)
   const toggleChartExpansion = useDashboardStore((state) => state.toggleChartExpansion)
   const indicators = useDashboardStore((state) => state.indicators)
-  
-  const priceChartHeight = expandedCharts[ticker] || 400
-  const volumeChartHeight = indicators.showVolume ? 100 : 0
 
   // Initialize price chart
   useEffect(() => {
@@ -28,14 +22,15 @@ const StockChart = ({ ticker }) => {
 
     const chart = createChart(chartContainerRef.current, {
       width: chartContainerRef.current.clientWidth,
-      height: priceChartHeight,
+      height: chartContainerRef.current.clientHeight,
       layout: {
         background: { color: '#131722' },
         textColor: '#d1d4dc',
+        fontSize: 11,
       },
       grid: {
-        vertLines: { color: '#1e222d' },
-        horzLines: { color: '#1e222d' },
+        vertLines: { color: '#1e222d', style: 1 },
+        horzLines: { color: '#1e222d', style: 1 },
       },
       crosshair: {
         mode: 1,
@@ -54,33 +49,53 @@ const StockChart = ({ ticker }) => {
         borderColor: '#2a2e39',
         visible: true,
         scaleMargins: {
-          top: 0.1,
-          bottom: 0.2,
+          top: 0.05,
+          bottom: 0.1,
         },
       },
       timeScale: {
         borderColor: '#2a2e39',
         timeVisible: true,
         secondsVisible: false,
-        visible: !indicators.showVolume,
+        tickMarkFormatter: (time) => {
+          const date = new Date(time * 1000)
+          const hours = date.getHours().toString().padStart(2, '0')
+          const minutes = date.getMinutes().toString().padStart(2, '0')
+          return `${hours}:${minutes}`
+        },
+      },
+      localization: {
+        timeFormatter: (time) => {
+          const date = new Date(time * 1000)
+          const day = date.getDate().toString().padStart(2, '0')
+          const month = (date.getMonth() + 1).toString().padStart(2, '0')
+          const year = date.getFullYear()
+          const hours = date.getHours().toString().padStart(2, '0')
+          const minutes = date.getMinutes().toString().padStart(2, '0')
+          return `${day}/${month}/${year} ${hours}:${minutes}`
+        },
       },
       handleScale: {
         axisPressedMouseMove: {
           time: true,
-          price: true, // Enable price axis scaling with mouse
+          price: true,
         },
         axisDoubleClickReset: {
           time: true,
           price: true,
         },
-        mouseWheel: true,
-        pinch: true,
+        mouseWheel: true, // Scroll wheel to zoom in/out
+        pinch: true, // Pinch to zoom on touch devices
       },
       handleScroll: {
-        mouseWheel: true,
-        pressedMouseMove: true,
-        horzTouchDrag: true,
-        vertTouchDrag: true,
+        mouseWheel: true, // Allow scrolling with mouse wheel when not zooming
+        pressedMouseMove: true, // Click and drag to pan the chart
+        horzTouchDrag: true, // Horizontal touch drag for mobile
+        vertTouchDrag: true, // Vertical touch drag for mobile
+      },
+      kineticScroll: {
+        touch: true, // Enable kinetic scrolling on touch devices
+        mouse: false, // Disable kinetic scrolling for mouse (more precise control)
       },
     })
 
@@ -91,6 +106,7 @@ const StockChart = ({ ticker }) => {
       if (chartContainerRef.current && chartRef.current) {
         chartRef.current.applyOptions({
           width: chartContainerRef.current.clientWidth,
+          height: chartContainerRef.current.clientHeight,
         })
       }
     }
@@ -108,136 +124,6 @@ const StockChart = ({ ticker }) => {
     }
   }, [])
   
-  // Initialize volume chart
-  useEffect(() => {
-    if (!volumeContainerRef.current || !indicators.showVolume) return
-
-    const volumeChart = createChart(volumeContainerRef.current, {
-      width: volumeContainerRef.current.clientWidth,
-      height: volumeChartHeight,
-      layout: {
-        background: { color: '#131722' },
-        textColor: '#d1d4dc',
-      },
-      grid: {
-        vertLines: { color: '#1e222d' },
-        horzLines: { color: '#1e222d' },
-      },
-      rightPriceScale: {
-        borderColor: '#2a2e39',
-        visible: true,
-      },
-      timeScale: {
-        borderColor: '#2a2e39',
-        timeVisible: true,
-        secondsVisible: false,
-      },
-      handleScale: {
-        axisPressedMouseMove: {
-          time: true,
-          price: true, // Enable price axis scaling with mouse
-        },
-        axisDoubleClickReset: {
-          time: true,
-          price: true,
-        },
-        mouseWheel: true,
-        pinch: true,
-      },
-      handleScroll: {
-        mouseWheel: true,
-        pressedMouseMove: true,
-        horzTouchDrag: true,
-        vertTouchDrag: true,
-      },
-    })
-
-    volumeChartRef.current = volumeChart
-
-    // Sync time scales and crosshair (with null check)
-    if (chartRef.current) {
-      // Sync visible time range changes
-      chartRef.current.timeScale().subscribeVisibleTimeRangeChange((timeRange) => {
-        if (timeRange && volumeChart) {
-          try {
-            volumeChart.timeScale().setVisibleRange(timeRange)
-          } catch (e) {
-            // Ignore errors during synchronization
-          }
-        }
-      })
-      
-      volumeChart.timeScale().subscribeVisibleTimeRangeChange((timeRange) => {
-        if (timeRange && chartRef.current) {
-          try {
-            chartRef.current.timeScale().setVisibleRange(timeRange)
-          } catch (e) {
-            // Ignore errors during synchronization
-          }
-        }
-      })
-
-      // Sync crosshair position for tooltip synchronization
-      chartRef.current.subscribeCrosshairMove((param) => {
-        if (!param || !param.time) {
-          volumeChart.clearCrosshairPosition()
-          return
-        }
-        
-        // Synchronize the crosshair position to the volume chart
-        try {
-          volumeChart.setCrosshairPosition(param.point?.y || 0, param.time, volumeSeriesRef.current)
-        } catch (e) {
-          // Ignore errors during crosshair sync
-        }
-      })
-
-      volumeChart.subscribeCrosshairMove((param) => {
-        if (!param || !param.time) {
-          chartRef.current.clearCrosshairPosition()
-          return
-        }
-        
-        // Synchronize the crosshair position to the price chart
-        try {
-          const mainSeries = candlestickSeriesRef.current || lineSeriesRef.current
-          if (mainSeries) {
-            chartRef.current.setCrosshairPosition(param.point?.y || 0, param.time, mainSeries)
-          }
-        } catch (e) {
-          // Ignore errors during crosshair sync
-        }
-      })
-    }
-
-    // Handle resize
-    const handleResize = () => {
-      if (volumeContainerRef.current && volumeChartRef.current) {
-        volumeChartRef.current.applyOptions({
-          width: volumeContainerRef.current.clientWidth,
-        })
-      }
-    }
-
-    const resizeObserver = new ResizeObserver(handleResize)
-    resizeObserver.observe(volumeContainerRef.current)
-
-    window.addEventListener('resize', handleResize)
-
-    return () => {
-      window.removeEventListener('resize', handleResize)
-      resizeObserver.disconnect()
-      volumeChart.remove()
-    }
-  }, [indicators.showVolume, volumeChartHeight])
-
-  // Update chart height when expanded
-  useEffect(() => {
-    if (chartRef.current) {
-      chartRef.current.applyOptions({ height: priceChartHeight })
-    }
-  }, [priceChartHeight])
-
   // Update chart data
   useEffect(() => {
     if (!chartRef.current || !stockData || !stockData.data) return
@@ -470,128 +356,123 @@ const StockChart = ({ ticker }) => {
       })
     }
 
-    // Swing High/Low markers
+    // Swing High/Low markers with price labels (diamond markers with values)
     if (indicators.swingHighLow && indicatorData.swingHighLow) {
       const { highs, lows } = indicatorData.swingHighLow
       
       if (highs && highs.length > 0) {
-        const markers = highs.map(h => ({
-          time: h.time,
-          position: 'aboveBar',
-          color: '#ef5350',
-          shape: 'arrowDown',
-          text: 'H'
-        }))
-        
-        // Create invisible series just for markers
+        // Add scatter series for diamond markers
         const swingHighSeries = chartRef.current.addLineSeries({
           color: 'transparent',
           lineWidth: 0,
           priceLineVisible: false,
           lastValueVisible: false,
         })
+        
+        const markers = highs.map(h => ({
+          time: h.time,
+          position: 'aboveBar',
+          color: '#ef5350',
+          shape: 'arrowDown',
+          text: `${h.price.toFixed(2)}`  // Show price value
+        }))
+        
         swingHighSeries.setMarkers(markers)
         emaSeriesRefs.current.swingHighs = swingHighSeries
       }
       
       if (lows && lows.length > 0) {
-        const markers = lows.map(l => ({
-          time: l.time,
-          position: 'belowBar',
-          color: '#26a69a',
-          shape: 'arrowUp',
-          text: 'L'
-        }))
-        
         const swingLowSeries = chartRef.current.addLineSeries({
           color: 'transparent',
           lineWidth: 0,
           priceLineVisible: false,
           lastValueVisible: false,
         })
+        
+        const markers = lows.map(l => ({
+          time: l.time,
+          position: 'belowBar',
+          color: '#26a69a',
+          shape: 'arrowUp',
+          text: `${l.price.toFixed(2)}`  // Show price value
+        }))
+        
         swingLowSeries.setMarkers(markers)
         emaSeriesRefs.current.swingLows = swingLowSeries
       }
     }
 
+    // Trendlines - support and resistance lines from swing analysis
+    if (indicators.trendlines && indicatorData.trendlines && stockData?.data && stockData.data.length > 0) {
+      const supportColor = '#00e676'    // Green for support
+      const resistanceColor = '#ff1744' // Red for resistance
+      
+      // Draw support trendlines
+      if (indicatorData.trendlines.support && Array.isArray(indicatorData.trendlines.support)) {
+        indicatorData.trendlines.support.forEach((line, idx) => {
+          const series = chartRef.current.addLineSeries({
+            color: supportColor,
+            lineWidth: 1.8,
+            lineStyle: 0, // Solid line
+            priceLineVisible: false,
+            lastValueVisible: false,
+          })
+          
+          // Draw line from start to end
+          series.setData([
+            { time: line.start_time, value: line.start_price },
+            { time: line.end_time, value: line.end_price }
+          ])
+          
+          emaSeriesRefs.current[`trendline_support_${idx}`] = series
+        })
+      }
+      
+      // Draw resistance trendlines
+      if (indicatorData.trendlines.resistance && Array.isArray(indicatorData.trendlines.resistance)) {
+        indicatorData.trendlines.resistance.forEach((line, idx) => {
+          const series = chartRef.current.addLineSeries({
+            color: resistanceColor,
+            lineWidth: 1.8,
+            lineStyle: 0, // Solid line
+            priceLineVisible: false,
+            lastValueVisible: false,
+          })
+          
+          // Draw line from start to end
+          series.setData([
+            { time: line.start_time, value: line.start_price },
+            { time: line.end_time, value: line.end_price }
+          ])
+          
+          emaSeriesRefs.current[`trendline_resistance_${idx}`] = series
+        })
+      }
+    }
+
   }, [indicatorData, indicators, stockData])
-
-  // Update volume chart
-  useEffect(() => {
-    if (!volumeChartRef.current || !indicatorData || !indicators.showVolume) return
-
-    // Clear existing volume series (with null check)
-    if (volumeSeriesRef.current && volumeChartRef.current) {
-      try {
-        volumeChartRef.current.removeSeries(volumeSeriesRef.current)
-      } catch (e) {
-        // Series might already be removed
-      }
-      volumeSeriesRef.current = null
-    }
-
-    // Clear volume EMA series if it exists
-    if (emaSeriesRefs.current.volumeEma && volumeChartRef.current) {
-      try {
-        volumeChartRef.current.removeSeries(emaSeriesRefs.current.volumeEma)
-      } catch (e) {
-        // Series might already be removed
-      }
-      delete emaSeriesRefs.current.volumeEma
-    }
-
-    // Add volume bars
-    if (indicatorData.volume) {
-      const volumeSeries = volumeChartRef.current.addHistogramSeries({
-        priceFormat: {
-          type: 'volume',
-        },
-        priceScaleId: '',
-      })
-      
-      volumeSeries.setData(indicatorData.volume.map(v => ({
-        time: v.time,
-        value: v.value,
-        color: v.color
-      })))
-      
-      volumeSeriesRef.current = volumeSeries
-    }
-
-    // Add Volume 20 EMA (white line)
-    if (indicators.volumeEma && indicatorData.volumeEma) {
-      const volumeEmaSeries = volumeChartRef.current.addLineSeries({
-        color: '#ffffff',
-        lineWidth: 2,
-        priceLineVisible: false,
-        lastValueVisible: false,
-        priceScaleId: '',
-      })
-      volumeEmaSeries.setData(indicatorData.volumeEma)
-      emaSeriesRefs.current.volumeEma = volumeEmaSeries
-    }
-
-  }, [indicatorData, indicators.showVolume, indicators.volumeEma])
 
   if (error) {
     return (
-      <div className="card" style={{ height: priceChartHeight }}>
-        <div className="flex items-center justify-center h-full text-chart-down">
-          <p>Error loading {ticker}: {error.message}</p>
-        </div>
+      <div className="h-full flex items-center justify-center bg-chart-surface border border-chart-border/30 rounded">
+        <p className="text-xs text-chart-down">Error: {error.message}</p>
       </div>
     )
   }
 
+  const isExpanded = expandedCharts[ticker]
+  
   return (
-    <div className="chart-container">
-      <div className="card p-0 overflow-hidden">
-        {/* Header */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-chart-border">
-          <div className="flex items-center gap-3">
-            <h3 className="text-lg font-semibold text-chart-text">{ticker}</h3>
+    <div className="h-full flex flex-col">
+      <div 
+        className="bg-chart-surface border border-chart-border/30 rounded overflow-hidden flex flex-col transition-all duration-300" 
+        style={{ height: isExpanded ? 'calc(100vh - 80px)' : 'calc(100vh - 140px)' }}
+      >
+        {/* Minimal Header */}
+        <div className="flex items-center justify-between px-3 py-1.5 border-b border-chart-border/30 flex-shrink-0">
+          <div className="flex items-center gap-2">
             {stockData?.latest && (
-              <span className={`text-sm font-medium ${
+              <span className={`text-xs font-medium ${
                 stockData.change >= 0 ? 'text-chart-up' : 'text-chart-down'
               }`}>
                 ₹{stockData.latest.toFixed(2)} ({stockData.changePercent >= 0 ? '+' : ''}
@@ -602,39 +483,29 @@ const StockChart = ({ ticker }) => {
           
           <button
             onClick={() => toggleChartExpansion(ticker)}
-            className="p-2 hover:bg-chart-hover rounded transition-colors"
+            className="p-1 hover:bg-chart-hover rounded transition-colors"
             title="Toggle chart size"
           >
-            {priceChartHeight > 400 ? (
-              <Minimize2 size={16} className="text-chart-text-secondary" />
+            {expandedCharts[ticker] ? (
+              <Minimize2 size={12} className="text-chart-text-secondary" />
             ) : (
-              <Maximize2 size={16} className="text-chart-text-secondary" />
+              <Maximize2 size={12} className="text-chart-text-secondary" />
             )}
           </button>
         </div>
 
         {/* Price Chart */}
-        <div className="relative">
+        <div className="relative flex-1">
           {isLoading && (
             <div className="absolute inset-0 flex items-center justify-center bg-chart-surface/50 z-10">
-              <Loader2 className="animate-spin text-chart-up" size={32} />
+              <Loader2 className="animate-spin text-chart-up" size={24} />
             </div>
           )}
           <div
             ref={chartContainerRef}
-            style={{ height: priceChartHeight }}
+            className="w-full h-full"
           />
         </div>
-
-        {/* Volume Chart */}
-        {indicators.showVolume && (
-          <div className="relative border-t border-chart-border">
-            <div
-              ref={volumeContainerRef}
-              style={{ height: volumeChartHeight }}
-            />
-          </div>
-        )}
       </div>
     </div>
   )

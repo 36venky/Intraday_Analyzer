@@ -25,7 +25,7 @@ sys.path.insert(0, str(project_root))
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from routes import data, indicators, market, state
+from routes import data, indicators, market, preferences  # Removed state
 
 app = FastAPI(
     title="Multi-Stock Dashboard API",
@@ -46,7 +46,8 @@ app.add_middleware(
 app.include_router(data.router, prefix="/api", tags=["Data"])
 app.include_router(indicators.router, prefix="/api", tags=["Indicators"])
 app.include_router(market.router, prefix="/api/market", tags=["Market"])
-app.include_router(state.router, prefix="/api", tags=["State"])
+# app.include_router(state.router, prefix="/api", tags=["State"])  # Disabled - not used
+app.include_router(preferences.router, prefix="/api", tags=["Preferences"])
 
 @app.get("/")
 async def root():

@@ -1,159 +1,141 @@
 """
-SQLite database for dashboard state persistence
+database.py
+===========
+SQLite database for storing user preferences (global indicator settings).
 """
+
 import sqlite3
 import json
+import logging
 from pathlib import Path
-from typing import Optional
 
-DB_PATH = Path(__file__).parent / "dashboard_state.db"
+# Database path
+DB_PATH = Path(__file__).parent.parent / "data" / "preferences.db"
+DB_PATH.parent.mkdir(exist_ok=True)
 
+def get_connection():
+    """Get SQLite connection."""
+    conn = sqlite3.connect(str(DB_PATH))
+    conn.row_factory = sqlite3.Row
+    return conn
 
 def init_db():
-    """Initialize the database with required tables"""
-    conn = sqlite3.connect(DB_PATH)
+    """Initialize database schema."""
+    conn = get_connection()
     cursor = conn.cursor()
     
+    # Global preferences table (single row for all settings)
     cursor.execute("""
-        CREATE TABLE IF NOT EXISTS dashboard_state (
+        CREATE TABLE IF NOT EXISTS global_preferences (
             id INTEGER PRIMARY KEY CHECK (id = 1),
-            tickers TEXT NOT NULL,
-            interval TEXT NOT NULL,
-            period TEXT NOT NULL,
-            refresh_rate INTEGER NOT NULL,
             indicators TEXT NOT NULL,
-            sidebar_open INTEGER NOT NULL,
             updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     """)
     
-    # Insert default state if table is empty
-    cursor.execute("SELECT COUNT(*) FROM dashboard_state")
-    if cursor.fetchone()[0] == 0:
-        default_state = {
-            "tickers": json.dumps(["RELIANCE.NS", "TCS.NS", "INFY.NS"]),
-            "interval": "15m",
-            "period": "1d",
-            "refresh_rate": 30,
-            "indicators": json.dumps({
-                "ema5": False,
-                "ema9": True,
-                "ema21": True,
-                "ema50": False,
-                "ema200": False,
-                "vwap": False,
-                "swingHighLow": True,
-                "swingZones": False,
-                "supportResistance": False,
-                "trendlines": False,
-                "pdhPdl": False,
-                "fvg": False,
-                "demandSupply": False,
-                "hwLevels": False,
-                "candlestick": True,
-            }),
-            "sidebar_open": 1
-        }
-        
-        cursor.execute("""
-            INSERT INTO dashboard_state 
-            (id, tickers, interval, period, refresh_rate, indicators, sidebar_open)
-            VALUES (1, ?, ?, ?, ?, ?, ?)
-        """, (
-            default_state["tickers"],
-            default_state["interval"],
-            default_state["period"],
-            default_state["refresh_rate"],
-            default_state["indicators"],
-            default_state["sidebar_open"]
-        ))
+    # Recent tickers table
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS recent_tickers (
+            ticker TEXT PRIMARY KEY,
+            last_accessed TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
     
     conn.commit()
     conn.close()
+    logging.info("Database initialized")
 
-
-def get_dashboard_state() -> Optional[dict]:
-    """Get the current dashboard state"""
+def save_global_indicators(indicators: dict) -> bool:
+    """Save global indicator preferences (applies to all stocks)."""
     try:
-        conn = sqlite3.connect(DB_PATH)
+        conn = get_connection()
+        cursor = conn.cursor()
+        
+        indicators_json = json.dumps(indicators)
+        
+        cursor.execute("""
+            INSERT OR REPLACE INTO global_preferences (id, indicators, updated_at)
+            VALUES (1, ?, CURRENT_TIMESTAMP)
+        """, (indicators_json,))
+        
+        conn.commit()
+        conn.close()
+        logging.info("Saved global indicator preferences")
+        return True
+    except Exception as e:
+        logging.error(f"Error saving global preferences: {e}")
+        return False
+
+def get_global_indicators() -> dict | None:
+    """Get global indicator preferences."""
+    try:
+        conn = get_connection()
         cursor = conn.cursor()
         
         cursor.execute("""
-            SELECT tickers, interval, period, refresh_rate, indicators, sidebar_open
-            FROM dashboard_state WHERE id = 1
+            SELECT indicators FROM global_preferences WHERE id = 1
         """)
         
         row = cursor.fetchone()
         conn.close()
         
         if row:
-            return {
-                "tickers": json.loads(row[0]),
-                "interval": row[1],
-                "period": row[2],
-                "refreshRate": row[3],
-                "indicators": json.loads(row[4]),
-                "sidebarOpen": bool(row[5])
-            }
+            return json.loads(row['indicators'])
         return None
     except Exception as e:
-        print(f"Error getting dashboard state: {e}")
+        logging.error(f"Error getting global preferences: {e}")
         return None
 
-
-def save_dashboard_state(state: dict):
-    """Save the dashboard state"""
+def update_recent_ticker(ticker: str):
+    """Update recent ticker access time."""
     try:
-        conn = sqlite3.connect(DB_PATH)
+        conn = get_connection()
         cursor = conn.cursor()
         
         cursor.execute("""
-            UPDATE dashboard_state
-            SET tickers = ?,
-                interval = ?,
-                period = ?,
-                refresh_rate = ?,
-                indicators = ?,
-                sidebar_open = ?,
-                updated_at = CURRENT_TIMESTAMP
-            WHERE id = 1
-        """, (
-            json.dumps(state.get("tickers", [])),
-            state.get("interval", "15m"),
-            state.get("period", "1d"),
-            state.get("refreshRate", 30),
-            json.dumps(state.get("indicators", {})),
-            1 if state.get("sidebarOpen", True) else 0
-        ))
+            INSERT OR REPLACE INTO recent_tickers (ticker, last_accessed)
+            VALUES (?, CURRENT_TIMESTAMP)
+        """, (ticker,))
         
         conn.commit()
         conn.close()
-        return True
     except Exception as e:
-        print(f"Error saving dashboard state: {e}")
-        return False
+        logging.error(f"Error updating recent ticker {ticker}: {e}")
 
-
-def clear_dashboard_state():
-    """Clear all tickers but keep other settings"""
+def get_recent_tickers(limit: int = 20) -> list[str]:
+    """Get recent tickers, ordered by last accessed."""
     try:
-        conn = sqlite3.connect(DB_PATH)
+        conn = get_connection()
         cursor = conn.cursor()
         
         cursor.execute("""
-            UPDATE dashboard_state
-            SET tickers = '[]',
-                updated_at = CURRENT_TIMESTAMP
-            WHERE id = 1
-        """)
+            SELECT ticker FROM recent_tickers
+            ORDER BY last_accessed DESC
+            LIMIT ?
+        """, (limit,))
+        
+        rows = cursor.fetchall()
+        conn.close()
+        
+        return [row['ticker'] for row in rows]
+    except Exception as e:
+        logging.error(f"Error getting recent tickers: {e}")
+        return []
+
+def delete_recent_ticker(ticker: str):
+    """Delete a ticker from recent list."""
+    try:
+        conn = get_connection()
+        cursor = conn.cursor()
+        
+        cursor.execute("""
+            DELETE FROM recent_tickers WHERE ticker = ?
+        """, (ticker,))
         
         conn.commit()
         conn.close()
-        return True
     except Exception as e:
-        print(f"Error clearing dashboard state: {e}")
-        return False
-
+        logging.error(f"Error deleting recent ticker {ticker}: {e}")
 
 # Initialize database on import
 init_db()

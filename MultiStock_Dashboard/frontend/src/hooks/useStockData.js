@@ -3,7 +3,10 @@ import { fetchStockData, fetchIndicators } from '../services/api'
 import useDashboardStore from '../store/dashboardStore'
 
 export const useStockData = (ticker) => {
-  const { interval, period, indicators, isMarketOpen, refreshRate } = useDashboardStore()
+  const { interval, indicators, isMarketOpen, refreshRate, getPeriod } = useDashboardStore()
+  
+  // Auto-calculate period based on interval
+  const period = getPeriod(interval)
 
   // Fetch OHLCV data
   const { data: stockData, isLoading: isLoadingData, error: dataError } = useQuery({

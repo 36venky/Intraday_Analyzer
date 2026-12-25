@@ -3,64 +3,73 @@ from pathlib import Path
 import pandas as pd
 import yfinance as yf
 
-# Import existing Data_Manager modules
-from Dashboard.Features.fetch_clean_data import fetch_clean_data
+# Import Data_Manager directly (avoid Streamlit-dependent fetch_clean_data)
+try:
+    from Data_Manager.data import MARKET_DATA
+except ImportError:
+    MARKET_DATA = {}
 
 class DataService:
     """
     Service to fetch stock data.
-    Reuses existing Dashboard/Features/fetch_clean_data.py logic.
+    Reuses Data_Manager.data.MARKET_DATA when available,
+    falls back to yfinance. No Streamlit dependencies.
     """
     
-    def fetch_data_with_volume(self, ticker: str, interval: str, period: str) -> pd.DataFrame:
+    def _from_market_data(self, ticker: str, interval: str) -> pd.DataFrame:
         """
-        Fetch OHLCV data WITH Volume column for indicator calculations.
-        Separate from fetch_clean_data which only returns OHLC.
+        Attempt to read from the in-process MARKET_DATA dict.
+        Returns None if the data is unavailable.
         """
         try:
-            _IST = "Asia/Kolkata"
-            
-            # Direct yfinance fetch with Volume
+            df = MARKET_DATA.get(ticker, {}).get(interval)
+            if df is not None and not df.empty:
+                return df.copy()
+        except Exception:
+            pass
+        return None
+
+    def _from_yfinance(self, ticker: str, interval: str, period: str) -> pd.DataFrame:
+        """Live fallback — fetches from Yahoo Finance and normalises."""
+        _IST = "Asia/Kolkata"
+        
+        try:
             df = yf.download(
                 ticker, interval=interval, period=period,
                 progress=False, auto_adjust=True,
             )
-            
-            if df is None or df.empty:
-                return None
-            
-            # Handle MultiIndex columns
-            if isinstance(df.columns, pd.MultiIndex):
-                df.columns = df.columns.get_level_values(0)
-            
-            # Keep all OHLCV columns
-            required_cols = ['Open', 'High', 'Low', 'Close', 'Volume']
-            df = df[[col for col in required_cols if col in df.columns]].copy()
-            
-            # Timezone normalization
-            try:
-                if df.index.tz is None:
-                    df.index = df.index.tz_localize("UTC")
-                df.index = df.index.tz_convert(_IST)
-            except Exception:
-                try:
-                    df.index = df.index.tz_localize('UTC').tz_convert(_IST)
-                except Exception:
-                    pass
-            
-            # Filter to market hours
-            df = df.between_time("09:15", "15:30")
-            df = df.apply(pd.to_numeric, errors='coerce').dropna()
-            
-            return df if not df.empty else None
-            
-        except Exception as e:
-            print(f"Error fetching data with volume for {ticker}: {e}")
+        except Exception:
             return None
-    
+
+        if df is None or df.empty:
+            return None
+
+        if isinstance(df.columns, pd.MultiIndex):
+            df.columns = df.columns.get_level_values(0)
+
+        # Keep OHLCV columns
+        required_cols = ['Open', 'High', 'Low', 'Close', 'Volume']
+        df = df[[col for col in required_cols if col in df.columns]].copy()
+
+        try:
+            if df.index.tz is None:
+                df.index = df.index.tz_localize("UTC")
+            df.index = df.index.tz_convert(_IST)
+        except Exception:
+            try:
+                df.index = df.index.tz_localize('UTC').tz_convert(_IST)
+            except Exception:
+                pass
+
+        df = df.between_time("09:15", "15:30")
+        df = df.apply(pd.to_numeric, errors='coerce').dropna()
+        return df if not df.empty else None
+
     def fetch_stock_data(self, ticker: str, interval: str, period: str):
         """
-        Fetch OHLCV data for a ticker using existing infrastructure.
+        Fetch OHLCV data for a ticker.
+        Priority: MARKET_DATA (shared with analyzer) → yfinance live fetch.
+        No Streamlit dependencies - safe for FastAPI endpoints.
         
         Returns:
             dict with structure:
@@ -75,8 +84,10 @@ class DataService:
             }
         """
         try:
-            # Fetch data using existing function
-            df = fetch_clean_data(ticker, interval, period)
+            # Try MARKET_DATA first, fallback to yfinance
+            df = self._from_market_data(ticker, interval)
+            if df is None:
+                df = self._from_yfinance(ticker, interval, period)
             
             if df is None or df.empty:
                 return {

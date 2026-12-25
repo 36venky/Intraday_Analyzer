@@ -9,7 +9,8 @@ from Dictionary.Structure.FVG import detect_fvg
 from Dictionary.Structure.Highs_Lows import (
     previous_day_levels,
     get_confirmed_swings,
-    build_swing_zones
+    build_swing_zones,
+    get_trendlines
 )
 
 # For HW Levels
@@ -50,7 +51,9 @@ class IndicatorService:
         """
         try:
             # Fetch data WITH Volume for VWAP and other volume-based indicators
-            df = self.data_service.fetch_data_with_volume(ticker, interval, period)
+            df = self.data_service._from_market_data(ticker, interval)
+            if df is None:
+                df = self.data_service._from_yfinance(ticker, interval, period)
             
             if df is None or df.empty:
                 return {}
@@ -163,13 +166,9 @@ class IndicatorService:
                 except Exception as e:
                     print(f"Error getting PDH/PDL: {e}")
             
-            # HW Confluence Levels - use existing module with 22% filter
+            # HW Confluence Levels - ALL levels (no filter)
             if 'hwLevels' in indicators and HW_AVAILABLE:
                 try:
-                    # Get previous day close for filtering
-                    pdh, pdl = previous_day_levels(ticker)
-                    prev_close = (pdh + pdl) / 2 if (pdh and pdl) else None
-                    
                     hw_levels = get_hw_confluence(ticker)
                     
                     # If not in cache, compute them
@@ -180,24 +179,25 @@ class IndicatorService:
                         if hw_levels:
                             store_hw_confluence(ticker, hw_levels)
                     
-                    if hw_levels and prev_close:
-                        # Filter: Keep only levels within 22% above PDC (resistance) and 22% below PDC (support)
-                        upper_bound = prev_close * 1.22  # 22% above
-                        lower_bound = prev_close * 0.78  # 22% below
+                    if hw_levels and df is not None and not df.empty:
+                        # Filter: Show only levels within 15% of current price
+                        current_price = float(df['Close'].iloc[-1])
+                        upper_bound = current_price * 1.15  # 15% above
+                        lower_bound = current_price * 0.85  # 15% below
                         
                         filtered_hw = {}
                         for timeframe in ['1h', '4h', '1d']:
                             if timeframe in hw_levels:
                                 levels = hw_levels[timeframe]
-                                # Filter resistance (highs) - keep those within prev_close to upper_bound
+                                # Filter resistance (highs) - keep those within range
                                 filtered_highs = [
                                     h for h in levels.get('highs', [])
-                                    if prev_close <= h <= upper_bound
+                                    if lower_bound <= h <= upper_bound
                                 ]
-                                # Filter support (lows) - keep those within lower_bound to prev_close
+                                # Filter support (lows) - keep those within range
                                 filtered_lows = [
                                     l for l in levels.get('lows', [])
-                                    if lower_bound <= l <= prev_close
+                                    if lower_bound <= l <= upper_bound
                                 ]
                                 
                                 filtered_hw[timeframe] = {
@@ -206,7 +206,6 @@ class IndicatorService:
                                 }
                         
                         result['hwLevels'] = filtered_hw
-                        result['prevClose'] = prev_close  # Send prev close for reference
                 except Exception as e:
                     print(f"Error getting HW Levels: {e}")
             
@@ -247,6 +246,43 @@ class IndicatorService:
                         ]
                 except Exception as e:
                     print(f"Error building swing zones: {e}")
+            
+            # Trendlines - from Highs_Lows.py (market_structure logic)
+            if 'trendlines' in indicators:
+                try:
+                    trendlines = get_trendlines(df, swings=None, tol=0.004, min_points=3, r2_min=0.85)
+                    
+                    # Convert indices to timestamps for frontend
+                    result['trendlines'] = {
+                        'support': [
+                            {
+                                'slope': line['slope'],
+                                'intercept': line['intercept'],
+                                'start_time': int(df.index[line['start_index']].timestamp()),
+                                'end_time': int(df.index[line['end_index']].timestamp()),
+                                'start_price': line['start_price'],
+                                'end_price': line['end_price'],
+                                'r2': line['r2'],
+                                'score': line['score']
+                            }
+                            for line in trendlines.get('support', [])
+                        ],
+                        'resistance': [
+                            {
+                                'slope': line['slope'],
+                                'intercept': line['intercept'],
+                                'start_time': int(df.index[line['start_index']].timestamp()),
+                                'end_time': int(df.index[line['end_index']].timestamp()),
+                                'start_price': line['start_price'],
+                                'end_price': line['end_price'],
+                                'r2': line['r2'],
+                                'score': line['score']
+                            }
+                            for line in trendlines.get('resistance', [])
+                        ]
+                    }
+                except Exception as e:
+                    print(f"Error calculating trendlines: {e}")
             
             # Volume and Volume EMA
             if 'showVolume' in indicators or 'volumeEma' in indicators:
