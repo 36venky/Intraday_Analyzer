@@ -44,10 +44,11 @@ def Regression(ticker: str):
                 f"near={near},history={history[-3:]}\n"
             )
     else:
-        write(
-            "Invalid_RegHistory.txt",
-            f"{ts},{ticker},r2={latest:.2f},mean_diff={mean_diff:.2f},"
-            f"near={near},history={history[-3:]}\n")
+        # write(
+        #     "Invalid_RegHistory.txt",
+        #     f"{ts},{ticker},r2={latest:.2f},mean_diff={mean_diff:.2f},"
+        #     f"near={near},history={history[-3:]}\n")
+        pass
     # ──────────────────────────────────────────────────────
 
     if r2 >= 0.93 and ratio >= 1.7:
@@ -86,7 +87,8 @@ def Regression(ticker: str):
                          cf_signal=final, cf_reason=cf["reason"])
             snap(ticker, strategy="vol", signal=final, price=price)
     else:
-        write("Invalid_Reg.txt", f"{ts},{ticker},{r2:.2f},{sm:.4f},{ratio:.2f}\n")
+        pass
+        #write("Invalid_Reg.txt", f"{ts},{ticker},{r2:.2f},{sm:.4f},{ratio:.2f}\n")
 
 
 # =========================================================
