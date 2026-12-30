@@ -45,27 +45,35 @@ def Analyzer(tickers):
         except Exception as exc:
             logging.error(f"[Analyzer] Regression({ticker}) failed: {exc}", exc_info=True)
         try:
-            FiveEMA(ticker)
+            ConsolidationBreakout(ticker)
         except Exception as exc:
-            logging.error(f"[Analyzer] FiveEMA({ticker}) failed: {exc}", exc_info=True)
+            logging.error(f"[Analyzer] ConsolidationBreakout({ticker}) failed: {exc}", exc_info=True)
         try:
-            Ranges(ticker)
+            Liquid(ticker)
         except Exception as exc:
-            logging.error(f"[Analyzer] Ranges({ticker}) failed: {exc}", exc_info=True)
-        try:
-            Pump(ticker)
-        except Exception as exc:
-            logging.error(f"[Analyzer] Pump({ticker}) failed: {exc}", exc_info=True)
-        try:
-            HW_Confluence(ticker)
-        except Exception as exc:
-            logging.error(f"[Analyzer] HW_Confluence({ticker}) failed: {exc}", exc_info=True)
-        try:
-            OpeningSweep(ticker)
-        except Exception as exc:
-            logging.error(f"[Analyzer] OpeningSweep({ticker}) failed: {exc}", exc_info=True)
+            logging.error(f"[Analyzer] Liquid({ticker}) failed: {exc}", exc_info=True)
+    #     try:
+    #         FiveEMA(ticker)
+    #     except Exception as exc:
+    #         logging.error(f"[Analyzer] FiveEMA({ticker}) failed: {exc}", exc_info=True)
+    #     try:
+    #         Ranges(ticker)
+    #     except Exception as exc:
+    #         logging.error(f"[Analyzer] Ranges({ticker}) failed: {exc}", exc_info=True)
+    #     try:
+    #         Pump(ticker)
+    #     except Exception as exc:
+    #         logging.error(f"[Analyzer] Pump({ticker}) failed: {exc}", exc_info=True)
+    #     try:
+    #         HW_Confluence(ticker)
+    #     except Exception as exc:
+    #         logging.error(f"[Analyzer] HW_Confluence({ticker}) failed: {exc}", exc_info=True)
+    #     try:
+    #         OpeningSweep(ticker)
+    #     except Exception as exc:
+    #         logging.error(f"[Analyzer] OpeningSweep({ticker}) failed: {exc}", exc_info=True)
 
-    scan_breakouts(tickers)
+    # scan_breakouts(tickers)
 
     # ── User-defined strategies (legacy Streamlit dashboard) ──────────────
     try:
