@@ -446,7 +446,7 @@ if __name__ == "__main__":
     if len(sys.argv) > 1:
         ticker = sys.argv[1]
     else:
-        ticker = "GREAVESCOT.NS"
+        ticker = "ELECTCAST.NS"
         # print(f"Usage: python Plot_HW_Levels.py <TICKER>")
         # print(f"Using default ticker: {ticker}\n")
     

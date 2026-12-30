@@ -108,6 +108,18 @@ def Daily_Data(tickers):
         logging.info("✅ HW confluence levels computed.")
     except Exception as e:
         logging.error(f"❌ HW confluence computation failed: {e}", exc_info=True)
+    
+    # Scan for consolidating stocks
+    try:
+        from Dependencies.Utils.Consolidation import scan_consolidation
+        logging.info("🔄 Scanning for consolidating stocks...")
+        consolidating = scan_consolidation(tickers)
+        logging.info(f"✅ Found {len(consolidating)} consolidating stocks.")
+        if consolidating:
+            tickers_list = [c['ticker'] for c in consolidating]
+            logging.info(f"   Consolidating tickers: {', '.join(tickers_list)}")
+    except Exception as e:
+        logging.error(f"❌ Consolidation scan failed: {e}", exc_info=True)
 
     _initialized = True
     logging.info("✅ Daily_Data complete.")
@@ -121,4 +133,14 @@ def reset_session():
     global _initialized
     _initialized = False
     state.reset_all()
+    
+    # Reset consolidation strategy state
+    try:
+        from Dependencies.Utils.Consolidation import reset_consolidation
+        from Strategy.ConsolidationBreakout import reset_consolidation_breakout
+        reset_consolidation()
+        reset_consolidation_breakout()
+    except Exception as e:
+        logging.error(f"Failed to reset consolidation strategies: {e}")
+    
     logging.info("Session reset. Ready for next market open.")
